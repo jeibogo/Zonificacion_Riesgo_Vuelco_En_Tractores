@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.550">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jeison Bogota">
+<meta name="dcterms.date" content="2026-05-25">
+
+<title>Zonificación de riesgo de vuelco en tractores</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Riesgo_de_vuelco_en_tractores_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Riesgo_de_vuelco_en_tractores_files/libs/quarto-html/quarto.js"></script>
+<script src="Riesgo_de_vuelco_en_tractores_files/libs/quarto-html/popper.min.js"></script>
+<script src="Riesgo_de_vuelco_en_tractores_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Riesgo_de_vuelco_en_tractores_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Riesgo_de_vuelco_en_tractores_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Riesgo_de_vuelco_en_tractores_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Riesgo_de_vuelco_en_tractores_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Riesgo_de_vuelco_en_tractores_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Riesgo_de_vuelco_en_tractores_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#justificación" id="toc-justificación" class="nav-link" data-scroll-target="#justificación">Justificación</a></li>
+  <li><a href="#estado-del-arte-y-revisión-bibliográfica" id="toc-estado-del-arte-y-revisión-bibliográfica" class="nav-link" data-scroll-target="#estado-del-arte-y-revisión-bibliográfica">Estado del Arte y Revisión Bibliográfica</a></li>
+  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos">Objetivos</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-general" id="toc-objetivo-general" class="nav-link" data-scroll-target="#objetivo-general">Objetivo General</a></li>
+  <li><a href="#objetivos-específicos" id="toc-objetivos-específicos" class="nav-link" data-scroll-target="#objetivos-específicos">Objetivos Específicos</a></li>
+  </ul></li>
+  <li><a href="#área-de-estudio" id="toc-área-de-estudio" class="nav-link" data-scroll-target="#área-de-estudio">Área de Estudio</a></li>
+  <li><a href="#fuentes-de-datos" id="toc-fuentes-de-datos" class="nav-link" data-scroll-target="#fuentes-de-datos">Fuentes de Datos</a></li>
+  <li><a href="#metodologia-y-código" id="toc-metodologia-y-código" class="nav-link" data-scroll-target="#metodologia-y-código">Metodologia y Código:</a>
+  <ul class="collapse">
+  <li><a href="#derivación-del-modelo-de-estabilidad-estática" id="toc-derivación-del-modelo-de-estabilidad-estática" class="nav-link" data-scroll-target="#derivación-del-modelo-de-estabilidad-estática">Derivación del Modelo de Estabilidad Estática</a>
+  <ul class="collapse">
+  <li><a href="#aplicación-a-la-geometría-del-tractor" id="toc-aplicación-a-la-geometría-del-tractor" class="nav-link" data-scroll-target="#aplicación-a-la-geometría-del-tractor">Aplicación a la Geometría del Tractor</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#metodología-y-entorno-de-desarrollo" id="toc-metodología-y-entorno-de-desarrollo" class="nav-link" data-scroll-target="#metodología-y-entorno-de-desarrollo">Metodología y Entorno de Desarrollo</a>
+  <ul class="collapse">
+  <li><a href="#entorno-de-programación-y-prototipado-inicial" id="toc-entorno-de-programación-y-prototipado-inicial" class="nav-link" data-scroll-target="#entorno-de-programación-y-prototipado-inicial">Entorno de Programación y Prototipado Inicial</a></li>
+  <li><a href="#arquitectura-del-complemento-en-qgis" id="toc-arquitectura-del-complemento-en-qgis" class="nav-link" data-scroll-target="#arquitectura-del-complemento-en-qgis">Arquitectura del Complemento en QGIS:</a></li>
+  <li><a href="#flujo-de-procesamiento-geoespacial-y-captura-de-datos" id="toc-flujo-de-procesamiento-geoespacial-y-captura-de-datos" class="nav-link" data-scroll-target="#flujo-de-procesamiento-geoespacial-y-captura-de-datos">Flujo de Procesamiento Geoespacial y Captura de Datos</a>
+  <ul class="collapse">
+  <li><a href="#entrada-de-parámetros-del-vehículo" id="toc-entrada-de-parámetros-del-vehículo" class="nav-link" data-scroll-target="#entrada-de-parámetros-del-vehículo">Entrada de Parámetros del Vehículo</a></li>
+  <li><a href="#definición-dinámica-del-área-de-interés-bounding-box" id="toc-definición-dinámica-del-área-de-interés-bounding-box" class="nav-link" data-scroll-target="#definición-dinámica-del-área-de-interés-bounding-box">1. Definición Dinámica del Área de Interés (Bounding Box)</a></li>
+  <li><a href="#ingesta-automatizada-del-modelo-digital-de-elevación-dem" id="toc-ingesta-automatizada-del-modelo-digital-de-elevación-dem" class="nav-link" data-scroll-target="#ingesta-automatizada-del-modelo-digital-de-elevación-dem">Ingesta Automatizada del Modelo Digital de Elevación (DEM)</a></li>
+  <li><a href="#ejecución-del-motor-de-cálculo-y-reclasificación-raster" id="toc-ejecución-del-motor-de-cálculo-y-reclasificación-raster" class="nav-link" data-scroll-target="#ejecución-del-motor-de-cálculo-y-reclasificación-raster">Ejecución del Motor de Cálculo y Reclasificación Raster</a></li>
+  <li><a href="#generación-de-subproductos-topográficos-de-soporte" id="toc-generación-de-subproductos-topográficos-de-soporte" class="nav-link" data-scroll-target="#generación-de-subproductos-topográficos-de-soporte">Generación de Subproductos Topográficos de Soporte</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#resultados-y-discusión" id="toc-resultados-y-discusión" class="nav-link" data-scroll-target="#resultados-y-discusión">Resultados y Discusión</a>
+  <ul class="collapse">
+  <li><a href="#análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal" id="toc-análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal" class="nav-link" data-scroll-target="#análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal">Análisis Comparativo de la Susceptibilidad al Vuelco Lateral y Longitudinal</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
+  <li><a href="#bibliografía" id="toc-bibliografía" class="nav-link" data-scroll-target="#bibliografía">Bibliografía</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="../../Riesgo_de_vuelco_en_tractores.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Zonificación de riesgo de vuelco en tractores</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jeison Bogota </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 25, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción" class="level1">
+<h1>Introducción</h1>
+<p>En la agricultura moderna, la seguridad operacional frente al uso de maquinaria pesada, particularmente tractores, ha sido un aspecto con limitadas medidas de mitigación preventiva. Frecuentemente, estas máquinas operan bajo condiciones topográficas adversas y terrenos accidentados, lo que explica que un porcentaje significativo de los accidentes laborales en el sector se deban al volcamiento. Aunque la implementación de cabinas de seguridad ofrece protección pasiva contra el clima o previene, en raras ocasiones, que el vehículo ruede cuesta abajo sin control, no evitan la ocurrencia del incidente inicial. Por consiguiente, resulta imperativo mitigar este riesgo de manera proactiva a través de la integración de información geográfica, permitiendo así la delineación de rutas seguras o de bajo riesgo, tanto para operadores humanos como para la programación de trayectorias en tractores de conducción autónoma.</p>
+</section>
+<section id="justificación" class="level1">
+<h1>Justificación</h1>
+<p>En la actualidad, el acceso a bases de datos geoespaciales y a herramientas avanzadas de análisis topográfico a nivel global ofrece una oportunidad sin precedentes. Una solución aplicable a la problemática del vuelco consiste en aprovechar esta vasta información para generar cartografía preventiva, facilitando la planificación de operaciones seguras en zonas de ladera y sirviendo como insumo crítico para los sistemas de navegación de maquinaria agrícola manejada de manera remota o autónoma.</p>
+</section>
+<section id="estado-del-arte-y-revisión-bibliográfica" class="level1">
+<h1>Estado del Arte y Revisión Bibliográfica</h1>
+<p>La implementación de zonificaciones de riesgo por volcamiento se fundamenta en investigaciones aplicadas de dinámica de maquinaria. Un referente principal son los estudios desarrollados por instituciones como la Universidad Libre de Bolzano, en los cuales se determina experimentalmente el Centro de Gravedad (CoG) del tractor modelo New Holland TN75V. Mediante estos ensayos, se obtiene con precisión dicho centro y se registran los distintos ángulos críticos de volcamiento. Simultáneamente, la literatura establece que la estimación teórica de la estabilidad estática puede derivarse de la relación geométrica entre las coordenadas del centro de masa, utilizando ecuaciones fundamentales.</p>
+</section>
+<section id="objetivos" class="level1">
+<h1>Objetivos</h1>
+<section id="objetivo-general" class="level2">
+<h2 class="anchored" data-anchor-id="objetivo-general">Objetivo General</h2>
+<p>Programar y desarrollar un complemento (plugin) en lenguaje Python para ser implementado de forma nativa dentro del Sistema de Información Geográfica QGIS.</p>
+</section>
+<section id="objetivos-específicos" class="level2">
+<h2 class="anchored" data-anchor-id="objetivos-específicos">Objetivos Específicos</h2>
+<ul>
+<li>Integrar librerías especializadas en el procesamiento y análisis de datos geoespaciales.</li>
+<li>Automatizar la ingesta de Modelos Digitales de Elevación (DEM) a partir de imágenes gratuitas que no requieran credenciales de acceso, específicamente los datos provenientes de la Misión Topográfica Radar Shuttle (SRTM).</li>
+<li>Poner el complemento a disposición de la comunidad global de usuarios de QGIS bajo un modelo de código abierto (Open Source), fomentando el paradigma de la ciencia abierta (Open Science).</li>
+</ul>
+</section>
+</section>
+<section id="área-de-estudio" class="level1">
+<h1>Área de Estudio</h1>
+<p>La versatilidad de la herramienta desarrollada permite que el área de estudio abarque cualquier superficie del planeta que cuente con cobertura de la misión SRTM. El diseño del software faculta al usuario para delimitar dinámicamente su zona de interés mediante la extracción de un cuadro delimitador (Bounding Box) directamente sobre el entorno de trabajo.</p>
+</section>
+<section id="fuentes-de-datos" class="level1">
+<h1>Fuentes de Datos</h1>
+<p>El sistema se alimenta principalmente del uso de imágenes gratuitas de la misión topográfica SRTM, lo que hace posible acceder a los datos de elevación y generar automáticamente subproductos espaciales como curvas de nivel y modelos de sombreado (hillshade) dentro del mismo complemento. Por defecto, los parámetros cinemáticos integrados en el algoritmo corresponden al modelo de tractor analizado en el estudio italiano de referencia. Para garantizar la adaptabilidad del modelo a otros vehículos, la interfaz incluye un esquema ilustrativo del centro de gravedad y su distancia a los ejes, guiando al usuario para que pueda medir e ingresar las dimensiones físicas de cualquier tractor de interés.</p>
+</section>
+<section id="metodologia-y-código" class="level1">
+<h1>Metodologia y Código:</h1>
+<section id="derivación-del-modelo-de-estabilidad-estática" class="level2">
+<h2 class="anchored" data-anchor-id="derivación-del-modelo-de-estabilidad-estática">Derivación del Modelo de Estabilidad Estática</h2>
+<p>Para comprender el riesgo de vuelco en terrenos inclinados, el fenómeno se modela a partir de los principios de la estática clásica. La premisa fundamental establece que un vehículo mantiene su estabilidad siempre y cuando la línea de acción de su peso (que cae verticalmente por efecto de la gravedad) se proyecte dentro de su base de sustentación.</p>
+<p>El momento crítico (vuelco inminente) ocurre exactamente cuando la inclinación de la pendiente hace que esta línea vertical pase justo por el borde de la base de sustentación, es decir, sobre el punto de pivote (los neumáticos apoyados en la parte más baja del terreno).</p>
+<p>Geométricamente, en este punto límite se forma un triángulo rectángulo entre la altura del vehículo, la distancia al punto de pivote y la línea de gravedad. Por trigonometría básica, la relación de la pendiente en el punto de vuelco se define como:</p>
+<p><span class="math display">\[
+\tan(\alpha) = \frac{D}{H}
+\]</span></p>
+<p>Para hallar el ángulo límite de la pendiente, aplicamos la función inversa (arco tangente), obteniendo la ecuación general de vuelco:</p>
+<p><span class="math display">\[
+\alpha = \arctan\left(\frac{D}{H}\right)
+\]</span></p>
+<p>Donde las variables generales representan:</p>
+<ul>
+<li><p><span class="math inline">\(\alpha\)</span> (Alfa): Ángulo crítico de inclinación de la pendiente en el cual ocurre el vuelco.</p></li>
+<li><p><span class="math inline">\(D\)</span>: Distancia horizontal desde el centro de gravedad hasta el punto de pivote (borde de la base).</p></li>
+<li><p><span class="math inline">\(H\)</span>: Altura vertical desde el suelo hasta el centro de gravedad.</p></li>
+</ul>
+<section id="aplicación-a-la-geometría-del-tractor" class="level3">
+<h3 class="anchored" data-anchor-id="aplicación-a-la-geometría-del-tractor">Aplicación a la Geometría del Tractor</h3>
+<p>Una vez establecida la ecuación general, podemos traducir las variables <span class="math inline">\(D\)</span> y <span class="math inline">\(H\)</span> a los parámetros cinemáticos específicos de un tractor agrícola para el cálculo dentro del geoprocesamiento:</p>
+<ol type="1">
+<li><strong>La variable <span class="math inline">\(H\)</span> (Altura):</strong> Hace referencia directa al <strong><span class="math inline">\(CoG_z\)</span></strong>, que es la altura del Centro de Gravedad del tractor medida desde el suelo.</li>
+<li><strong>La variable <span class="math inline">\(D\)</span> para Vuelco Lateral:</strong> Cuando el tractor se desplaza de lado en paralelo a las curvas de nivel por una ladera, el punto de pivote son las llantas laterales. Por lo tanto, <span class="math inline">\(D\)</span> equivale a la mitad del ancho de trocha del tractor (<span class="math inline">\(t/2\)</span>). La fórmula aplicada resulta en: <span class="math inline">\(\alpha_{lat} = \arctan(\frac{t/2}{CoG_z})\)</span>. Esto, si el centro de gravedad queda justo en la mitad. De no ser asi se debe restar la distancia entre el centro de gravedad al eje y asi se obtiene la distancia <span class="math inline">\(D = \frac{t}{2}- CoGy\)</span> al apoyo, desde el centro de gravedad.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ObtencionD.png" class="img-fluid figure-img"></p>
+<figcaption>Esquema ejemplificando de como se obtiene D en el caso de volcamiento lateral</figcaption>
+</figure>
+</div>
+<ol start="3" type="1">
+<li><strong>La variable <span class="math inline">\(D\)</span> para Vuelco Longitudinal:</strong> Cuando el tractor sube una pendiente muy pronunciada de frente, tiende a pivotar sobre su eje trasero. En este caso, <span class="math inline">\(D\)</span> corresponde a la distancia horizontal desde el centro de gravedad hasta el eje trasero (<span class="math inline">\(x_c\)</span>). Asi entonces <span class="math inline">\(\alpha = \arctan(\frac{CoGx}{CoGz})\)</span>. En cuanto a el vuelco hacia adelante, se tiene que la distancia a tener en cuenta es <span class="math inline">\(D_{\text{adelante}} = L - CoGx\)</span> asi que se obtiene al final que <span class="math inline">\(\alpha = \arctan(\frac{D_{\text{adelante}}}{CoGz})\)</span></li>
+</ol>
+<p>Este modelo matemático es el núcleo del motor de cálculo del complemento desarrollado. El algoritmo extrae el valor del ángulo de inclinación del terreno desde el Modelo Digital de Elevación (DEM) y lo compara píxel a píxel contra el límite <span class="math inline">\(\alpha\)</span> calculado con las dimensiones del tractor, generando así la zonificación de riesgo.</p>
+<p>Utilizando un dato empírico y un datos obtenido de manera teórica para el mismo angulo, se utiliza el porcentaje de diferencia como un factor de seguridad haciendo que cada angulo encontrado sea multiplicado por 0.85. Esto, dado que la obtención teórica del mismo angulo obtenido de manera experimental sobre estima el valor del angulo.</p>
+<p>para el caso debería volcar en lateral a los <span class="math inline">\(30.44^\circ\)</span>.Sin embargo, el laboratorio dice que volcó a los <span class="math inline">\(26.25^\circ\)</span>. Esa diferencia de <span class="math inline">\(\approx 4.2^\circ\)</span>. Sin embargo se utiliza un 15% menos para evitar problemas con obstáculos o baches imperceptibles con la resolucion de las imágenes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="dimensiones.png" class="img-fluid figure-img"></p>
+<figcaption>“Esquemas de las dimensiones para el tractor Extraído de Carabin Et. al”</figcaption>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="metodología-y-entorno-de-desarrollo" class="level1">
+<h1>Metodología y Entorno de Desarrollo</h1>
+<section id="entorno-de-programación-y-prototipado-inicial" class="level2">
+<h2 class="anchored" data-anchor-id="entorno-de-programación-y-prototipado-inicial">Entorno de Programación y Prototipado Inicial</h2>
+<p>El desarrollo del algoritmo se ejecutó bajo una estrategia de dos fases consecutivas: prototipado de bajo acoplamiento y migración a entorno de producción de escritorio.</p>
+<p>En la primera fase, se empleó la plataforma basada en la nube <strong>Google Colab</strong> como entorno de desarrollo preliminar. Esta herramienta facilitó la exploración y validación rápida de la lógica matemática del modelo, permitiendo la manipulación de arreglos matriciales de datos de elevación. A partir de la obtención de un script estable en Google Colab, se procedió a utilizar scripts dentro de QGIs para ver como se comportaba el script sin el uso de ninguna interfaz gráfica. Mas tarde se implementaría la interfaz de usuario en QGIS. La version de QGIS a utilizar fue Solothurn 3.44 en un Sistema Operativo Linux Ubuntu 22.04. Considerando ambas opciones como las mas estables.</p>
+</section>
+<section id="arquitectura-del-complemento-en-qgis" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-del-complemento-en-qgis">Arquitectura del Complemento en QGIS:</h2>
+<p>El conjunto total de las librerías utilizadas en el script de prueba son las siguientes:</p>
+<div id="53edd929" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> elevation</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.PyQt.QtWidgets <span class="im">import</span> (QDialog, QVBoxLayout, QFormLayout, </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                                 QLineEdit, QPushButton, QMessageBox, QLabel)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.PyQt.QtGui <span class="im">import</span> QColor, QPixmap</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.PyQt.QtCore <span class="im">import</span> Qt</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.gui <span class="im">import</span> QgsMapToolExtent</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.core <span class="im">import</span> QgsProject, QgsRasterLayer, QgsVectorLayer, QgsPalettedRasterRenderer</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.utils <span class="im">import</span> iface</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> processing </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Cuando se ha obtenido una interfaz gráfica a partir de código dentro de QGIS es cuando se decide crear un plugin. Este plugin para empezar se utilizó otro plugin el cual fue pensado para crear plugins rápidamente. El nombre de esta herramienta es plugin builder 3. Con este se crearon distintos archivos clave para la creación del plugin de riesgo de vuelco de tractores. Al ejecutarlo se piden distintos tipos de información como los links de Github o de cualquier otra pagina que aloja el repositorio remoto.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="pluginBuilderLinks.png" class="img-fluid figure-img"></p>
+<figcaption>Ventana para metadatos del plugin usando (Plugin Builder 3)</figcaption>
+</figure>
+</div>
+<p>Una vez completado se tienen archivos disponibles para ser modificados. Ademas de un icono temporal para verificar el funcionamiento del plugin en QGIS.</p>
+<p>Sin embargo se obvia el uso de esta herramienta y se continuó con el uso del script. Inyectando el código en los archivos correspondientes.</p>
+<p>Una vez se modifican estos archivos, se creó una cuenta en OSGeo par poder subir el plugin a la tienda de plugins de QGIS. Se debe tener en cuenta que para esto es necesario pasar por varios filtros de seguridad automáticos de la plataforma y uno por parte de un administrador.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="PluginOnSite.png" class="img-fluid figure-img"></p>
+<figcaption>Plugin en plataforma a la espera de aprobación</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="80Passed.png" class="img-fluid figure-img"></p>
+<figcaption>80% en el security check</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="100Passed.png" class="img-fluid figure-img"></p>
+<figcaption>100% en el security check, listo para ser revisado por un humano</figcaption>
+</figure>
+</div>
+</section>
+<section id="flujo-de-procesamiento-geoespacial-y-captura-de-datos" class="level2">
+<h2 class="anchored" data-anchor-id="flujo-de-procesamiento-geoespacial-y-captura-de-datos">Flujo de Procesamiento Geoespacial y Captura de Datos</h2>
+<p>El flujo metodológico implementado para la generación automatizada de la zonificación de riesgo consta de cuatro etapas secuenciales, operadas directamente desde la interfaz gráfica del plugin:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="mermaidFlow.png" class="img-fluid figure-img"></p>
+<figcaption>Flujo para el uso del plugin</figcaption>
+</figure>
+</div>
+<section id="entrada-de-parámetros-del-vehículo" class="level3">
+<h3 class="anchored" data-anchor-id="entrada-de-parámetros-del-vehículo">Entrada de Parámetros del Vehículo</h3>
+<p>La interfaz gráfica dispone de campos de entrada numéricos donde el operador ingresa los parámetros físicos del tractor: * Altura del Centro de Gravedad (<span class="math inline">\(CoG_z\)</span>). * Coordenada longitudinal del centro de masa hacia el eje trasero (<span class="math inline">\(CoG_x\)</span>). * distancia desde el centro de gravedad en y <span class="math inline">\(CoG_y\)</span> hacia el eje longitudinal. * Ancho de trocha del eje (<span class="math inline">\(t\)</span>). * Longitud del eje hasta el frente (<span class="math inline">\(L\)</span>)</p>
+<p>Para guiar al usuario en la toma de mediciones reales en campo, el diálogo incluye un esquema técnico ilustrativo basado en las configuraciones mecánicas de referencia.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ventanaPlugin.png" class="img-fluid figure-img"></p>
+<figcaption>Ventana del plugin</figcaption>
+</figure>
+</div>
+</section>
+<section id="definición-dinámica-del-área-de-interés-bounding-box" class="level3">
+<h3 class="anchored" data-anchor-id="definición-dinámica-del-área-de-interés-bounding-box">1. Definición Dinámica del Área de Interés (Bounding Box)</h3>
+<p>Para optimizar el consumo de recursos computacionales y el tiempo de descarga, el complemento faculta al usuario para delimitar geométricamente su zona de trabajo. A través de la interfaz, se puede extraer un cuadro delimitador (<em>Bounding Box</em>) interactivo capturando las coordenadas extremas (longitud mínima, latitud minima, longitud max, latitud máxima) directamente de la extensión del lienzo (<em>canvas</em>) activo en QGIS. Cabe destacar, que si el usuario prefiere, puede usar el botón que carga un mapa como capa para asi tener mayor precisión al delimitar el area de interés</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bboxResult.png" class="img-fluid figure-img"></p>
+<figcaption>Selección del bounding box y su resultado luego de la ejecución del código con el modelo matemático</figcaption>
+</figure>
+</div>
+<div id="2aee83a1" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a> <span class="co"># Bounding Box</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.in_bbox <span class="op">=</span> QLineEdit(<span class="st">""</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.in_bbox.setPlaceholderText(<span class="st">"Click below to capture the area..."</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.btn_draw_bbox <span class="op">=</span> QPushButton(<span class="st">"2. Select Area (BBox) on Map"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.btn_draw_bbox.clicked.<span class="ex">connect</span>(<span class="va">self</span>.activate_map_tool)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        form_layout.addRow(<span class="va">self</span>.btn_draw_bbox, <span class="va">self</span>.in_bbox)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        layout.addLayout(form_layout)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="ingesta-automatizada-del-modelo-digital-de-elevación-dem" class="level3">
+<h3 class="anchored" data-anchor-id="ingesta-automatizada-del-modelo-digital-de-elevación-dem">Ingesta Automatizada del Modelo Digital de Elevación (DEM)</h3>
+<p>Se realiza una petición automatizada a los servidores globales para realizar la descarga del Modelo Digital de Elevación proveniente de la Misión Topográfica Radar Shuttle (<strong>SRTM</strong>), con una resolución espacial de 30 metros. Esta descarga no requiere de credenciales ni tokens de acceso por parte del usuario, garantizando la viabilidad y reproducibilidad del análisis en cualquier región geográfica del planeta de manera inmediata.</p>
+</section>
+<section id="ejecución-del-motor-de-cálculo-y-reclasificación-raster" class="level3">
+<h3 class="anchored" data-anchor-id="ejecución-del-motor-de-cálculo-y-reclasificación-raster">Ejecución del Motor de Cálculo y Reclasificación Raster</h3>
+<p>Al activar el procesamiento, el algoritmo evalúa la matriz del DEM y ejecuta de manera secuencial los siguientes subprocesos numéricos: * <strong>Cálculo de Pendientes:</strong> Se genera una capa intermedia ráster que representa la inclinación del terreno expresada en grados sexagesimales. * <strong>Evaluación Umbral:</strong> Se calcula el ángulo crítico de vuelco (<span class="math inline">\(\alpha\)</span>) utilizando la formulación trigonométrica estática. Posteriormente, se aplica un análisis condicional píxel a píxel que compara la inclinación real del terreno contra el límite permisible del vehículo. * <strong>Zonificación de Riesgo:</strong> El ráster resultante se reclasifica categóricamente en tres niveles de susceptibilidad operacional, codificados mediante una rampa de color estandarizada para una rápida interpretación visual en campo:</p>
+<ul>
+<li><p><strong>Zona sin color (Segura):</strong> Pendientes significativamente inferiores a un tercio del ángulo crítico de vuelco lateral o longitudinal.</p></li>
+<li><p><strong>Zona Naranja (Precaución):</strong> Pendientes que se aproximan a los límites de estabilidad estática y donde las maniobras dinámicas requieren reducción de velocidad (de un tercio del angulo a dos tercios del angulo critico de vuelco).</p></li>
+<li><p><strong>Zona Roja (Alto Riesgo):</strong> Pendientes que se encuentran entre el angulo critico y dos tercios del angulo critico.</p></li>
+<li><p><strong>Zona Roja Obscura (Vuelco inminente)</strong> Pendientes mayores o iguales al angulo de critico de vuelco</p></li>
+</ul>
+<div id="f0a1efed" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mathematics</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>safety_factor <span class="op">=</span> <span class="fl">0.85</span> </span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>A_lateral <span class="op">=</span> math.degrees(math.atan(((t_front <span class="op">/</span> <span class="fl">2.0</span>) <span class="op">-</span> <span class="bu">abs</span>(y_cog)) <span class="op">/</span> z_cog)) <span class="op">*</span> safety_factor</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>A_rear <span class="op">=</span> math.degrees(math.atan(x_cog <span class="op">/</span> z_cog)) <span class="op">*</span> safety_factor</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>A_front <span class="op">=</span> math.degrees(math.atan((L <span class="op">-</span> x_cog) <span class="op">/</span> z_cog)) <span class="op">*</span> safety_factor</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>limits <span class="op">=</span> {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Lateral'</span>: (A_lateral<span class="op">/</span><span class="fl">3.0</span>, <span class="fl">2.0</span><span class="op">*</span>A_lateral<span class="op">/</span><span class="fl">3.0</span>, A_lateral),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Rear'</span>: (A_rear<span class="op">/</span><span class="fl">3.0</span>, <span class="fl">2.0</span><span class="op">*</span>A_rear<span class="op">/</span><span class="fl">3.0</span>, A_rear),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Front'</span>: (A_front<span class="op">/</span><span class="fl">3.0</span>, <span class="fl">2.0</span><span class="op">*</span>A_front<span class="op">/</span><span class="fl">3.0</span>, A_front)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="generación-de-subproductos-topográficos-de-soporte" class="level3">
+<h3 class="anchored" data-anchor-id="generación-de-subproductos-topográficos-de-soporte">Generación de Subproductos Topográficos de Soporte</h3>
+<p>Con el fin de proveer un contexto geográfico más intuitivo al operador o al planificador de trayectorias autónomas, el motor del complemento automatiza la creación de capas vectoriales y ráster complementarias dentro de la misma rutina de cálculo: * <strong>Modelo de Sombreado (Hillshade):</strong> Facilita la visualización tridimensional del relieve y la percepción de las microtopografías del terreno. * <strong>Curvas de Nivel (Contornos):</strong> Isolíneas de elevación que permiten correlacionar los gradientes de riesgo con cotas altimétricas específicas.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="hillshade.png" class="img-fluid figure-img"></p>
+<figcaption>Capas extra en caso de que el usuario quiera corroborar algunos datos</figcaption>
+</figure>
+</div>
+<p>El código completo se puede encontrar en: <a href="https://github.com/jeibogo/tractor_risk.git">https://github.com/jeibogo/tractor_risk.git</a></p>
+</section>
+</section>
+</section>
+<section id="resultados-y-discusión" class="level1">
+<h1>Resultados y Discusión</h1>
+<section id="análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal" class="level2">
+<h2 class="anchored" data-anchor-id="análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal">Análisis Comparativo de la Susceptibilidad al Vuelco Lateral y Longitudinal</h2>
+<p>Al evaluar las capas de zonificación generadas por el complemento en el área de estudio, se evidencia una asimetría crítica en el comportamiento del riesgo según el eje de análisis. Los mapas de susceptibilidad demuestran de manera consistente que el fenómeno de volcamiento lateral representa la condición más restrictiva para el tránsito seguro de la maquinaria, incrementando significativamente la extensión de las áreas de alto riesgo en comparación con el vuelco longitudinal.</p>
+<p>Debido a que el ancho de trocha es la dimensión más reducida del polígono de sustentación, el vector del peso —que actúa desde el centro de gravedad (<span class="math inline">\(CoG\)</span>)— requiere de una inclinación angular mucho menor para intersectar y superar el límite de apoyo lateral.</p>
+<p>Es importante destacar que, desde la perspectiva de la mitigación del riesgo en campo, el ancho de trocha es un parámetro variable en muchos modelos de tractores mediante ajustes mecánicos. La ampliación de esta distancia transversal altera favorablemente las coordenadas relativas del centro de masa, aumentando el valor del ángulo límite <span class="math inline">\(\alpha\)</span> y reduciendo de forma directa la extensión de las zonas de alto riesgo.</p>
+</section>
+</section>
+<section id="conclusiones" class="level1">
+<h1>Conclusiones</h1>
+<p>En conclusion se puede decir que el plugin satisface la necesidad de un analisis veloz de el terreno con respecto a la la estabilidad de un cierto tipo de tractor o vehículo agrícola. Es bastante rapido en su ejecucion y da la posibilidad de crear un bounding box rapidamente sin necesidad de una imagen previamente descargada. Se hizo un intento de una funcionalidad en la que se obtiene un DEM descargado con anterioridad. Sin embargo, la resolución vs la rapidez con la que se pueden tomar decisiones no se puso por delante.</p>
+<p>Hay que tener en cuenta, que las imágenes descargadas son gratuitas y están disponibles para todo el mundo. Esta es una diferencia clave con la descarga de bases de datos especializadas. Las imágenes en bases de datos distintas a la de la SRTM están disponibles en mayor resolucion solo para algunos paises y muchas veces son de uso exclusivo. La creacion de nuevas funcionalidades depende de el uso y las necesidades que emergen al ejecutar el plugin en distintos entorno. Se deja abierta la puerta para quien quiera utilizar el codigo y mejorar este plugin o crear nuevos a partir de este.</p>
+<p>Ademas, se cumple con la idea de generar un codigo que pasa por filtros de seguridad y calidad (PEP 8). Esto permite que la comunidad se acerque ya que el codio se mantiene de manera organizada y libre.</p>
+</section>
+<section id="bibliografía" class="level1">
+<h1>Bibliografía</h1>
+<ul>
+<li><strong>ISO 789-6:1982.</strong> <em>Agricultural tractors — Test procedures — Part 6: Determination of centre of gravity</em>. International Organization for Standardization (ISO). Geneva, Switzerland.</li>
+<li><strong>Hibbeler, R. C. (2010).</strong> <em>Ingeniería Mecánica: Estática</em>. 12ª Edición. Pearson Educación. México.</li>
+<li><strong>Carabin Et. al.</strong> INTEGRATED DETERMINATION OF TRACTOR CENTRE OF GRAVITY AND LATERAL ROLLOVER ANGLE.Free University of Bozen-Bolzano. Bolzano, Italy.</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

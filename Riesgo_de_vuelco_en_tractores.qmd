@@ -1,0 +1,240 @@
+---
+title: "Zonificación de riesgo de vuelco en tractores"
+author: "Jeison Bogota"
+date: today
+format:
+  html:
+    theme: cosmo
+    toc: true
+  pdf:
+    toc: true
+    number-sections: false
+    colorlinks: true
+---
+
+# Introducción
+
+En la agricultura moderna, la seguridad operacional frente al uso de maquinaria pesada, particularmente tractores, ha sido un aspecto con limitadas medidas de mitigación preventiva. Frecuentemente, estas máquinas operan bajo condiciones topográficas adversas y terrenos accidentados, lo que explica que un porcentaje significativo de los accidentes laborales en el sector se deban al volcamiento. Aunque la implementación de cabinas de seguridad ofrece protección pasiva contra el clima o previene, en raras ocasiones, que el vehículo ruede cuesta abajo sin control, no evitan la ocurrencia del incidente inicial. Por consiguiente, resulta imperativo mitigar este riesgo de manera proactiva a través de la integración de información geográfica, permitiendo así la delineación de rutas seguras o de bajo riesgo, tanto para operadores humanos como para la programación de trayectorias en tractores de conducción autónoma.
+
+# Justificación
+
+En la actualidad, el acceso a bases de datos geoespaciales y a herramientas avanzadas de análisis topográfico a nivel global ofrece una oportunidad sin precedentes. Una solución aplicable a la problemática del vuelco consiste en aprovechar esta vasta información para generar cartografía preventiva, facilitando la planificación de operaciones seguras en zonas de ladera y sirviendo como insumo crítico para los sistemas de navegación de maquinaria agrícola manejada de manera remota o autónoma.
+
+# Estado del Arte y Revisión Bibliográfica
+
+La implementación de zonificaciones de riesgo por volcamiento se fundamenta en investigaciones aplicadas de dinámica de maquinaria. Un referente principal son los estudios desarrollados por instituciones como la Universidad Libre de Bolzano, en los cuales se determina experimentalmente el Centro de Gravedad (CoG) del tractor modelo New Holland TN75V. Mediante estos ensayos, se obtiene con precisión dicho centro y se registran los distintos ángulos críticos de volcamiento. Simultáneamente, la literatura establece que la estimación teórica de la estabilidad estática puede derivarse de la relación geométrica entre las coordenadas del centro de masa, utilizando ecuaciones fundamentales.
+
+# Objetivos
+
+## Objetivo General
+Programar y desarrollar un complemento (plugin) en lenguaje Python para ser implementado de forma nativa dentro del Sistema de Información Geográfica QGIS.
+
+## Objetivos Específicos
+* Integrar librerías especializadas en el procesamiento y análisis de datos geoespaciales.
+* Automatizar la ingesta de Modelos Digitales de Elevación (DEM) a partir de imágenes gratuitas que no requieran credenciales de acceso, específicamente los datos provenientes de la Misión Topográfica Radar Shuttle (SRTM).
+* Poner el complemento a disposición de la comunidad global de usuarios de QGIS bajo un modelo de código abierto (Open Source), fomentando el paradigma de la ciencia abierta (Open Science).
+
+# Área de Estudio
+
+La versatilidad de la herramienta desarrollada permite que el área de estudio abarque cualquier superficie del planeta que cuente con cobertura de la misión SRTM. El diseño del software faculta al usuario para delimitar dinámicamente su zona de interés mediante la extracción de un cuadro delimitador (Bounding Box) directamente sobre el entorno de trabajo.
+
+# Fuentes de Datos
+
+El sistema se alimenta principalmente del uso de imágenes gratuitas de la misión topográfica SRTM, lo que hace posible acceder a los datos de elevación y generar automáticamente subproductos espaciales como curvas de nivel y modelos de sombreado (hillshade) dentro del mismo complemento. Por defecto, los parámetros cinemáticos integrados en el algoritmo corresponden al modelo de tractor analizado en el estudio italiano de referencia. Para garantizar la adaptabilidad del modelo a otros vehículos, la interfaz incluye un esquema ilustrativo del centro de gravedad y su distancia a los ejes, guiando al usuario para que pueda medir e ingresar las dimensiones físicas de cualquier tractor de interés.
+
+# Metodologia y Código:
+
+## Derivación del Modelo de Estabilidad Estática
+Para comprender el riesgo de vuelco en terrenos inclinados, el fenómeno se modela a partir de los principios de la estática clásica. La premisa fundamental establece que un vehículo mantiene su estabilidad siempre y cuando la línea de acción de su peso (que cae verticalmente por efecto de la gravedad) se proyecte dentro de su base de sustentación.
+
+El momento crítico (vuelco inminente) ocurre exactamente cuando la inclinación de la pendiente hace que esta línea vertical pase justo por el borde de la base de sustentación, es decir, sobre el punto de pivote (los neumáticos apoyados en la parte más baja del terreno).
+
+Geométricamente, en este punto límite se forma un triángulo rectángulo entre la altura del vehículo, la distancia al punto de pivote y la línea de gravedad. Por trigonometría básica, la relación de la pendiente en el punto de vuelco se define como:
+
+$$
+\tan(\alpha) = \frac{D}{H}
+$$
+
+Para hallar el ángulo límite de la pendiente, aplicamos la función inversa (arco tangente), obteniendo la ecuación general de vuelco:
+
+$$
+\alpha = \arctan\left(\frac{D}{H}\right)
+$$
+
+Donde las variables generales representan:
+
+* $\alpha$ (Alfa): Ángulo crítico de inclinación de la pendiente en el cual ocurre el vuelco.
+
+* $D$: Distancia horizontal desde el centro de gravedad hasta el punto de pivote (borde de la base).
+
+* $H$: Altura vertical desde el suelo hasta el centro de gravedad.
+
+### Aplicación a la Geometría del Tractor
+Una vez establecida la ecuación general, podemos traducir las variables $D$ y $H$ a los parámetros cinemáticos específicos de un tractor agrícola para el cálculo dentro del geoprocesamiento:
+
+1. **La variable $H$ (Altura):** Hace referencia directa al **$CoG_z$**, que es la altura del Centro de Gravedad del tractor medida desde el suelo.
+2. **La variable $D$ para Vuelco Lateral:** Cuando el tractor se desplaza de lado en paralelo a las curvas de nivel por una ladera, el punto de pivote son las llantas laterales. Por lo tanto, $D$ equivale a la mitad del ancho de trocha del tractor ($t/2$). La fórmula aplicada resulta en: $\alpha_{lat} = \arctan(\frac{t/2}{CoG_z})$. Esto, si el centro de gravedad queda justo en la mitad. De no ser asi se debe restar la distancia entre el centro de gravedad al eje y asi se obtiene la distancia $D = \frac{t}{2}- CoGy$ al apoyo, desde el centro de gravedad.
+
+![Esquema ejemplificando de como se obtiene D en el caso de volcamiento lateral](ObtencionD.png)
+
+3. **La variable $D$ para Vuelco Longitudinal:** Cuando el tractor sube una pendiente muy pronunciada de frente, tiende a pivotar sobre su eje trasero. En este caso, $D$ corresponde a la distancia horizontal desde el centro de gravedad hasta el eje trasero ($x_c$). Asi entonces $\alpha = \arctan(\frac{CoGx}{CoGz})$. En cuanto a el vuelco hacia adelante, se tiene que la distancia a tener en cuenta es $D_{\text{adelante}} = L - CoGx$ asi que se obtiene al final que $\alpha = \arctan(\frac{D_{\text{adelante}}}{CoGz})$
+
+Este modelo matemático es el núcleo del motor de cálculo del complemento desarrollado. El algoritmo extrae el valor del ángulo de inclinación del terreno desde el Modelo Digital de Elevación (DEM) y lo compara píxel a píxel contra el límite $\alpha$ calculado con las dimensiones del tractor, generando así la zonificación de riesgo.
+
+Utilizando un dato empírico y un datos obtenido de manera teórica para el mismo angulo, se utiliza el porcentaje de diferencia como un factor de seguridad haciendo que cada angulo encontrado sea multiplicado por 0.85. Esto, dado que la obtención teórica del mismo angulo obtenido de manera experimental sobre estima el valor del angulo. 
+
+para el caso debería volcar en lateral a los $30.44^\circ$.Sin embargo, el laboratorio dice que volcó a los $26.25^\circ$. Esa diferencia de $\approx 4.2^\circ$.
+Sin embargo se utiliza un 15% menos para evitar problemas con obstáculos o baches imperceptibles con la resolucion de las imágenes. 
+
+
+!["Esquemas de las dimensiones para el tractor Extraído de Carabin Et. al"](dimensiones.png)
+
+# Metodología y Entorno de Desarrollo
+
+## Entorno de Programación y Prototipado Inicial
+El desarrollo del algoritmo se ejecutó bajo una estrategia de dos fases consecutivas: prototipado de bajo acoplamiento y migración a entorno de producción de escritorio. 
+
+En la primera fase, se empleó la plataforma basada en la nube **Google Colab** como entorno de desarrollo preliminar. Esta herramienta facilitó la exploración y validación rápida de la lógica matemática del modelo, permitiendo la manipulación de arreglos matriciales de datos de elevación. A partir de la obtención de un script estable en Google Colab, se procedió a utilizar scripts dentro de QGIs para ver como se comportaba el script sin el uso de ninguna interfaz gráfica. Mas tarde se implementaría la interfaz de usuario en QGIS. La version de QGIS a utilizar fue Solothurn 3.44 en un Sistema Operativo Linux Ubuntu 22.04. Considerando ambas opciones como las mas estables.
+
+
+## Arquitectura del Complemento en QGIS:
+El conjunto total de las librerías utilizadas en el script de prueba son las siguientes:
+
+```{python}
+#| eval: false
+
+import os
+import math
+import elevation
+from qgis.PyQt.QtWidgets import (QDialog, QVBoxLayout, QFormLayout, 
+                                 QLineEdit, QPushButton, QMessageBox, QLabel)
+from qgis.PyQt.QtGui import QColor, QPixmap
+from qgis.PyQt.QtCore import Qt
+from qgis.gui import QgsMapToolExtent
+from qgis.core import QgsProject, QgsRasterLayer, QgsVectorLayer, QgsPalettedRasterRenderer
+from qgis.utils import iface
+import processing 
+
+```
+
+Cuando se ha obtenido una interfaz gráfica a partir de código dentro de QGIS es cuando se decide crear un plugin. Este plugin para empezar se utilizó otro plugin el cual fue pensado para crear plugins rápidamente. El nombre de esta herramienta es plugin builder 3. Con este se crearon distintos archivos clave para la creación del plugin de riesgo de vuelco de tractores. Al ejecutarlo se piden distintos tipos de información como los links de Github o de cualquier otra pagina que aloja el repositorio remoto. 
+
+![Ventana para metadatos del plugin usando (Plugin Builder 3)](pluginBuilderLinks.png)
+
+Una vez completado se tienen archivos disponibles para ser modificados. Ademas de un icono temporal para verificar el funcionamiento del plugin en QGIS.
+
+Sin embargo se obvia el uso de esta herramienta y se continuó con el uso del script. Inyectando el código en los archivos correspondientes.
+
+Una vez se modifican estos archivos, se creó una cuenta en OSGeo par poder subir el plugin a la tienda de plugins de QGIS. Se debe tener en cuenta que para esto es necesario pasar por varios filtros de seguridad automáticos de la plataforma y uno por parte de un administrador. 
+
+![Plugin en plataforma a la espera de aprobación](PluginOnSite.png)
+
+![80% en el security check](80Passed.png)
+
+![100% en el security check, listo para ser revisado por un humano](100Passed.png)
+
+
+## Flujo de Procesamiento Geoespacial y Captura de Datos
+
+El flujo metodológico implementado para la generación automatizada de la zonificación de riesgo consta de cuatro etapas secuenciales, operadas directamente desde la interfaz gráfica del plugin:
+
+![Flujo para el uso del plugin](mermaidFlow.png)
+
+### Entrada de Parámetros del Vehículo
+La interfaz gráfica dispone de campos de entrada numéricos donde el operador ingresa los parámetros físicos del tractor:
+* Altura del Centro de Gravedad ($CoG_z$).
+* Coordenada longitudinal del centro de masa hacia el eje trasero ($CoG_x$).
+* distancia desde el centro de gravedad en y $CoG_y$ hacia el eje longitudinal.
+* Ancho de trocha del eje ($t$).
+* Longitud del eje hasta el frente ($L$)
+
+Para guiar al usuario en la toma de mediciones reales en campo, el diálogo incluye un esquema técnico ilustrativo basado en las configuraciones mecánicas de referencia.
+
+![Ventana del plugin](ventanaPlugin.png)
+
+### 1. Definición Dinámica del Área de Interés (Bounding Box)
+Para optimizar el consumo de recursos computacionales y el tiempo de descarga, el complemento faculta al usuario para delimitar geométricamente su zona de trabajo. A través de la interfaz, se puede extraer un cuadro delimitador (*Bounding Box*) interactivo capturando las coordenadas extremas (longitud mínima, latitud minima, longitud max, latitud máxima) directamente de la extensión del lienzo (*canvas*) activo en QGIS. Cabe destacar, que si el usuario prefiere, puede usar el botón que carga un mapa como capa para asi tener mayor precisión al delimitar el area de interés
+
+![Selección del bounding box y su resultado luego de la ejecución del código con el modelo matemático](bboxResult.png)
+
+```{python}
+#| eval: false
+ # Bounding Box
+        self.in_bbox = QLineEdit("")
+        self.in_bbox.setPlaceholderText("Click below to capture the area...")
+        self.btn_draw_bbox = QPushButton("2. Select Area (BBox) on Map")
+        self.btn_draw_bbox.clicked.connect(self.activate_map_tool)
+        form_layout.addRow(self.btn_draw_bbox, self.in_bbox)
+        layout.addLayout(form_layout)
+```
+
+### Ingesta Automatizada del Modelo Digital de Elevación (DEM)
+Se realiza una petición automatizada a los servidores globales para realizar la descarga del Modelo Digital de Elevación proveniente de la Misión Topográfica Radar Shuttle (**SRTM**), con una resolución espacial de 30 metros. Esta descarga no requiere de credenciales ni tokens de acceso por parte del usuario, garantizando la viabilidad y reproducibilidad del análisis en cualquier región geográfica del planeta de manera inmediata.
+
+
+### Ejecución del Motor de Cálculo y Reclasificación Raster
+Al activar el procesamiento, el algoritmo evalúa la matriz del DEM y ejecuta de manera secuencial los siguientes subprocesos numéricos:
+* **Cálculo de Pendientes:** Se genera una capa intermedia ráster que representa la inclinación del terreno expresada en grados sexagesimales.
+* **Evaluación Umbral:** Se calcula el ángulo crítico de vuelco ($\alpha$) utilizando la formulación trigonométrica estática. Posteriormente, se aplica un análisis condicional  píxel a píxel que compara la inclinación real del terreno contra el límite permisible del vehículo.
+* **Zonificación de Riesgo:** El ráster resultante se reclasifica categóricamente en tres niveles de susceptibilidad operacional, codificados mediante una rampa de color estandarizada para una rápida interpretación visual en campo:
+
+* **Zona sin color (Segura):** Pendientes significativamente inferiores a un tercio del ángulo crítico de vuelco lateral o longitudinal.
+
+* **Zona Naranja (Precaución):** Pendientes que se aproximan a los límites de estabilidad estática y donde las maniobras dinámicas requieren reducción de velocidad (de un tercio del angulo a dos tercios del angulo critico de vuelco).
+    
+* **Zona Roja (Alto Riesgo):** Pendientes que se encuentran entre el angulo critico y dos tercios del angulo critico.
+
+* **Zona Roja Obscura (Vuelco inminente)** Pendientes mayores o iguales al angulo de critico de vuelco
+
+
+
+```{python}
+#| eval: false
+# Mathematics
+safety_factor = 0.85 
+A_lateral = math.degrees(math.atan(((t_front / 2.0) - abs(y_cog)) / z_cog)) * safety_factor
+A_rear = math.degrees(math.atan(x_cog / z_cog)) * safety_factor
+A_front = math.degrees(math.atan((L - x_cog) / z_cog)) * safety_factor
+            
+limits = {
+    'Lateral': (A_lateral/3.0, 2.0*A_lateral/3.0, A_lateral),
+    'Rear': (A_rear/3.0, 2.0*A_rear/3.0, A_rear),
+    'Front': (A_front/3.0, 2.0*A_front/3.0, A_front)
+}
+
+```
+
+### Generación de Subproductos Topográficos de Soporte
+Con el fin de proveer un contexto geográfico más intuitivo al operador o al planificador de trayectorias autónomas, el motor del complemento automatiza la creación de capas vectoriales y ráster complementarias dentro de la misma rutina de cálculo:
+* **Modelo de Sombreado (Hillshade):** Facilita la visualización tridimensional del relieve y la percepción de las microtopografías del terreno.
+* **Curvas de Nivel (Contornos):** Isolíneas de elevación que permiten correlacionar los gradientes de riesgo con cotas altimétricas específicas.
+
+![Capas extra en caso de que el usuario quiera corroborar algunos datos](hillshade.png)
+
+El código completo se puede encontrar en: [https://github.com/jeibogo/tractor_risk.git](https://github.com/jeibogo/tractor_risk.git)
+
+# Resultados y Discusión
+
+## Análisis Comparativo de la Susceptibilidad al Vuelco Lateral y Longitudinal
+
+Al evaluar las capas de zonificación generadas por el complemento en el área de estudio, se evidencia una asimetría crítica en el comportamiento del riesgo según el eje de análisis. Los mapas de susceptibilidad demuestran de manera consistente que el fenómeno de volcamiento lateral representa la condición más restrictiva para el tránsito seguro de la maquinaria, incrementando significativamente la extensión de las áreas de alto riesgo en comparación con el vuelco longitudinal.
+
+Debido a que el ancho de trocha es la dimensión más reducida del polígono de sustentación, el vector del peso —que actúa desde el centro de gravedad ($CoG$)— requiere de una inclinación angular mucho menor para intersectar y superar el límite de apoyo lateral.
+
+Es importante destacar que, desde la perspectiva de la mitigación del riesgo en campo, el ancho de trocha es un parámetro variable en muchos modelos de tractores mediante ajustes mecánicos. La ampliación de esta distancia transversal altera favorablemente las coordenadas relativas del centro de masa, aumentando el valor del ángulo límite $\alpha$ y reduciendo de forma directa la extensión de las zonas de alto riesgo.
+
+
+# Conclusiones
+
+En conclusion se puede decir que el plugin satisface la necesidad de un analisis veloz de el terreno con respecto a la la estabilidad de un cierto tipo de tractor o vehículo agrícola. Es bastante rapido en su ejecucion y da la posibilidad de crear un bounding box rapidamente sin necesidad de una imagen previamente descargada. Se hizo un intento de una funcionalidad en la que se obtiene un DEM descargado con anterioridad. Sin embargo, la resolución vs la rapidez con la que se pueden tomar decisiones no se puso por delante. 
+
+Hay que tener en cuenta, que las imágenes descargadas son gratuitas y están disponibles para todo el mundo. Esta es una diferencia clave con la descarga de bases de datos especializadas. Las imágenes en bases de datos distintas a la de la SRTM están disponibles en mayor resolucion solo para algunos paises y muchas veces son de uso exclusivo. La creacion de nuevas funcionalidades depende de el uso y las necesidades que emergen al ejecutar el plugin en distintos entorno. Se deja abierta la puerta para quien quiera utilizar el codigo y mejorar este plugin o crear nuevos a partir de este.
+
+Ademas, se cumple con la idea de generar un codigo que pasa por filtros de seguridad y calidad (PEP 8). Esto permite que la comunidad se acerque ya que el codio se mantiene de manera organizada y libre.
+
+# Bibliografía
+
+* **ISO 789-6:1982.** *Agricultural tractors — Test procedures — Part 6: Determination of centre of gravity*. International Organization for Standardization (ISO). Geneva, Switzerland.
+* **Hibbeler, R. C. (2010).** *Ingeniería Mecánica: Estática*. 12ª Edición. Pearson Educación. México.
+* **Carabin Et. al.** INTEGRATED DETERMINATION OF TRACTOR CENTRE
+OF GRAVITY AND LATERAL ROLLOVER ANGLE.Free University of Bozen-Bolzano. Bolzano, Italy.
