@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TractorRisk - Zonificación de Riesgo de Vuelco</title>
+    <style>
+        :root {
+            --verde-oscuro: #1b5e20;
+            --verde-claro: #e8f5e9;
+            --gris-fondo: #f5f5f6;
+            --texto-oscuro: #212121;
+            --acento: #ff9800;
+            --rojo-alerta: #d32f2f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            color: var(--texto-oscuro);
+            background: var(--gris-fondo);
+            scroll-behavior: smooth;
+        }
+
+        /* Barra de navegación */
+        header {
+            background: var(--verde-oscuro);
+            color: white;
+            padding: 15px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--acento);
+        }
+
+        /* Estructura de las Diapositivas (Secciones) */
+        section {
+            min-height: 100vh;
+            padding: 100px 50px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        section:nth-child(even) {
+            background: white;
+        }
+
+        .slide-container {
+            max-width: 1300px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .slide-container.single {
+            grid-template-columns: 1fr;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        /* Tipografía */
+        h2 {
+            color: var(--verde-oscuro);
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        p, li {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+
+        /* Imágenes */
+        .image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border: 1px solid #eee;
+            max-height: 65vh;
+            object-fit: contain;
+            background: white;
+            transition: transform 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.02);
+        }
+
+        .img-caption {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #777;
+            font-style: italic;
+        }
+
+        /* Cajas de resaltado */
+        .highlight {
+            background: var(--verde-claro);
+            padding: 25px;
+            border-left: 6px solid var(--verde-oscuro);
+            border-radius: 6px;
+            font-weight: 500;
+            margin-top: 30px;
+        }
+
+        .alert {
+            background: #ffebee;
+            border-left: 6px solid var(--rojo-alerta);
+        }
+
+        /* Título Principal */
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--verde-oscuro);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 2rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TractorRisk</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#contexto">Contexto</a></li>
+                <li><a href="#metodologia">Metodología</a></li>
+                <li><a href="#plugin">El Plugin</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+                <li><a href="#conclusiones">Conclusión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <div class="slide-container single">
+            <h1 class="hero-title">Zonificación de Riesgo de Vuelco en Tractores</h1>
+            <p class="hero-subtitle">Desarrollo de un complemento Open Source para QGIS</p>
+            <p style="font-size: 1.6rem; font-weight: bold; color: var(--verde-oscuro);">Autor: Jeison Bogota</p>
+            <p>Un análisis geoespacial para la seguridad operacional en la agricultura moderna.</p>
+        </div>
+    </section>
+
+    <section id="contexto">
+        <div class="slide-container single">
+            <h2>El Problema del Volcamiento en Laderas</h2>
+            <p>En la agricultura moderna, gran parte de la operación con maquinaria pesada se realiza sobre terrenos accidentados y condiciones topográficas adversas. Históricamente, se han tomado pocas medidas de mitigación preventiva efectivas.</p>
+            <p class="highlight alert">
+                Las cabinas de seguridad sirven para proteger del sol o mitigar el impacto si el vehículo rueda, pero <strong>no evitan la ocurrencia del incidente inicial</strong>. Es imperativo abordar el riesgo de manera proactiva.
+            </p>
+        </div>
+    </section>
+
+    <section id="fisica">
+        <div class="slide-container">
+            <div>
+                <h2>Fundamento Geométrico y Estático</h2>
+                <p>El análisis se fundamenta en la estática de cuerpos rígidos (Hibbeler) y normativas internacionales (ISO 789-6:1982).</p>
+                <ul>
+                    <li>Determinación del <strong>Centro de Gravedad (CoG)</strong> del tractor.</li>
+                    <li>La estimación de la estabilidad se deriva de la relación geométrica entre las coordenadas del centro de masa: <em>Altura (CoGz)</em> y <em>Distancia (CoGx o Ancho de Trocha)</em>.</li>
+                    <li><strong>Ángulo Crítico:</strong> α = arctan(CoG_x / CoG_z)</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <img src="dimensiones.png" alt="Esquema de dimensiones y centro de gravedad">
+                <p class="img-caption">Determinación de las coordenadas del Centro de Gravedad</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="plugin">
+        <div class="slide-container">
+            <div class="image-wrapper">
+                <img src="ventanaPlugin.png" alt="Interfaz de usuario del Plugin TractorRisk">
+                <p class="img-caption">Interfaz nativa desarrollada para QGIS</p>
+            </div>
+            <div>
+                <h2>Arquitectura del Complemento</h2>
+                <p>Migración de la teoría a un entorno de producción (PyQGIS). El plugin <em>TractorRisk</em> permite:</p>
+                <ul>
+                    <li><strong>Ingreso de Parámetros:</strong> El usuario puede ingresar manualmente la altura del CoG, longitud y ancho de trocha, o usar valores por defecto del modelo analizado.</li>
+                    <li><strong>Área Dinámica:</strong> Extracción directa del área de interés dibujando un cuadro (Bounding Box) en la pantalla, sin requerir cartografía pre-cargada.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="metodologia">
+        <div class="slide-container">
+            <div>
+                <h2>Flujo de Procesamiento Automatizado</h2>
+                <p>El algoritmo opera mediante los siguientes pasos lógicos:</p>
+                <ol>
+                    <li>Captura de datos cinemáticos (manual o por defecto).</li>
+                    <li>Activación del lienzo de QGIS.</li>
+                    <li>Delimitación interactiva del área.</li>
+                    <li>Ejecución del análisis (Cálculo de Pendiente vs. Ángulo crítico α).</li>
+                    <li>Generación de capas de riesgo y subproductos topográficos.</li>
+                </ol>
+            </div>
+            <div class="image-wrapper">
+                <img src="mermaidFlow.png" alt="Diagrama de Flujo Metodológico">
+                <p class="img-caption">Flujo de decisiones y procesamiento de datos</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="datos">
+        <div class="slide-container">
+            <div class="image-wrapper">
+                <img src="bboxResult.png" alt="Área Bounding Box Extraída">
+                <p class="img-caption">Definición de Bounding Box</p>
+            </div>
+            <div>
+                <h2>Ingesta de Datos: Misión SRTM</h2>
+                <p>El núcleo del sistema requiere datos de elevación precisos. El plugin automatiza la descarga de imágenes <strong>SRTM con 30x30m de resolución</strong>.</p>
+                <p class="highlight">
+                    <strong>¿Por qué 30 metros?</strong> A diferencia de resoluciones globales más bajas (500m o 1km), la resolución de 30m no oculta microtopografías y permite tomar decisiones rápidas. Además, es un dato de acceso global y gratuito.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="resultados">
+        <div class="slide-container">
+            <div>
+                <h2>Resultados: Riesgo Lateral vs Longitudinal</h2>
+                <p>El resultado principal es la <strong>Zonificación de Riesgo</strong> reclasificada en niveles.</p>
+                <ul>
+                    <li><strong>Zona Sin color:</strong> Segura.</li>
+                    <li><strong>Zona Naranja:</strong> Precaución.</li>
+                    <li><strong>Zona Roja:</strong> Alto Riesgo (Pendiente proximo al límite).</li>
+                    <li><strong>Zona Roja Obscura:</strong> Vuelco (Pendiente ≥ límite).</li>
+                </ul>
+                <p>El análisis en QGIS demostró que el <strong>volcamiento lateral</strong> representa la condición más restrictiva, debido a que el ancho de trocha es el segmento más corto del polígono de apoyo del vehículo.</p>
+            </div>
+            <div class="image-wrapper">
+                <img src="ZonaRiesgoLateral.png" alt="Mapa de Zonificación de Riesgo Lateral">
+                <p class="img-caption">Zonificación de susceptibilidad operacional</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="subproductos">
+        <div class="slide-container">
+            <div class="image-wrapper">
+                <img src="hillshade.png" alt="Modelo de sombreado (Hillshade)">
+                <p class="img-caption">Capa auxiliar Hillshade generada automáticamente</p>
+            </div>
+            <div>
+                <h2>Subproductos Topográficos de Soporte</h2>
+                <p>Para dotar de contexto visual al operador y mejorar la interpretación de los datos analizados, el plugin genera automáticamente información auxiliar:</p>
+                <ul>
+                    <li><strong>Modelo de Elevación Digital (DEM)</strong> extraído para el área específica (imágenes gratuitas).</li>
+                    <li><strong>Modelo de Sombreado (Hillshade):</strong> Facilita la comprensión 3D del relieve y las características particulares de la superficie del terreno analizado.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="calidad">
+        <div class="slide-container">
+            <div>
+                <h2>Aseguramiento de Calidad y <em>Open Source</em></h2>
+                <p>El desarrollo garantiza el cumplimiento estricto de convenciones de calidad en la industria del software.</p>
+                <ul>
+                    <li>Aprobación <strong>100% en los validadores de estilo PEP 8 (Flake8)</strong> y seguridad automatizada.</li>
+                    <li>Código fuente mantenido de manera limpia y organizada.</li>
+                </ul>
+                <p class="highlight">
+                    Al liberarse como <em>Open Source</em>, se invita a la comunidad global a utilizar, auditar, e implementar nuevas funcionalidades que emerjan de su ejecución en distintos entornos agrícolas.
+                </p>
+            </div>
+            <div class="image-wrapper">
+                <img src="100Passed.png" alt="100% Aprobación en Validación Flake8">
+                <p class="img-caption">Aprobación exitosa en validadores oficiales</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusiones">
+        <div class="slide-container single">
+            <h2>Conclusiones</h2>
+            <p>El complemento TractorRisk satisface eficazmente la necesidad de un análisis veloz del terreno frente a la estabilidad mecánica de la maquinaria agrícola.</p>
+            <p>La capacidad de trazar un <em>bounding box</em> rápido y utilizar datos de acceso universal (Misión SRTM) prioriza la rapidez operativa en la toma de decisiones, frente a bases de datos especializadas exclusivas y pesadas.</p>
+            <p style="margin-top: 40px; font-weight: bold; color: var(--verde-oscuro); font-size: 1.8rem;">
+                ¡Gracias por su atención!
+            </p>
+        </div>
+    </section>
+
+</body>
+</html>

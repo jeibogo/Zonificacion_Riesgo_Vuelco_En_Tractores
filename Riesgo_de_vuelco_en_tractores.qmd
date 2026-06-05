@@ -14,7 +14,7 @@ format:
 
 # Introducción
 
-En la agricultura moderna, la seguridad operacional frente al uso de maquinaria pesada, particularmente tractores, ha sido un aspecto con limitadas medidas de mitigación preventiva. Frecuentemente, estas máquinas operan bajo condiciones topográficas adversas y terrenos accidentados, lo que explica que un porcentaje significativo de los accidentes laborales en el sector se deban al volcamiento. Aunque la implementación de cabinas de seguridad ofrece protección pasiva contra el clima o previene, en raras ocasiones, que el vehículo ruede cuesta abajo sin control, no evitan la ocurrencia del incidente inicial. Por consiguiente, resulta imperativo mitigar este riesgo de manera proactiva a través de la integración de información geográfica, permitiendo así la delineación de rutas seguras o de bajo riesgo, tanto para operadores humanos como para la programación de trayectorias en tractores de conducción autónoma.
+En la agricultura moderna, la seguridad operacional frente al uso de maquinaria pesada, particularmente tractores, ha sido un aspecto con limitadas medidas de mitigación preventiva. Frecuentemente, estas máquinas operan bajo condiciones topográficas adversas y terrenos accidentados, lo que explica que un porcentaje significativo de los accidentes laborales en el sector se deban al volcamiento. De hecho, entidades de referencia internacional como los Centros para el Control y la Prevención de Enfermedades (CDC) de los Estados Unidos, a través del Instituto Nacional de Seguridad y Salud Ocupacional (NIOSH), reportan sistemáticamente que el vuelco de tractores constituye la causa número uno de fatalidades ocupacionales en la industria agrícola. Aunque la implementación de cabinas de seguridad y Estructuras de Protección contra Vuelcos (ROPS) ofrece una protección pasiva vital que previene el aplastamiento del operador una vez ocurrido el evento, estas tecnologías son reactivas y no evitan la ocurrencia del incidente inicial. Por consiguiente, resulta imperativo mitigar este riesgo de manera proactiva a través de la integración de información geográfica, permitiendo así la delineación de rutas seguras o de bajo riesgo, tanto para operadores humanos como para la programación de trayectorias en tractores de conducción autónoma.
 
 # Justificación
 
@@ -24,14 +24,24 @@ En la actualidad, el acceso a bases de datos geoespaciales y a herramientas avan
 
 La implementación de zonificaciones de riesgo por volcamiento se fundamenta en investigaciones aplicadas de dinámica de maquinaria. Un referente principal son los estudios desarrollados por instituciones como la Universidad Libre de Bolzano, en los cuales se determina experimentalmente el Centro de Gravedad (CoG) del tractor modelo New Holland TN75V. Mediante estos ensayos, se obtiene con precisión dicho centro y se registran los distintos ángulos críticos de volcamiento. Simultáneamente, la literatura establece que la estimación teórica de la estabilidad estática puede derivarse de la relación geométrica entre las coordenadas del centro de masa, utilizando ecuaciones fundamentales.
 
+A este marco geométrico se debe sumar la complejidad del entorno operativo real, el cual presenta múltiples combinaciones entre la inclinación topográfica y la orientación de la maquinaria. Al analizar la influencia de los parámetros de diseño del vehículo sobre estas combinaciones, la literatura especializada evidencia que modificaciones estructurales que intuitivamente parecerían definitivas para la seguridad tienen un alcance limitado. Por ejemplo, se ha demostrado que la ampliación del ancho de trocha en rangos convencionales (como una variación de 1.6 a 1.8 metros) produce una alteración apenas marginal en el límite estático de estabilidad. En consecuencia, los análisis concluyen que las variables que verdaderamente gobiernan y detonan el riesgo de vuelco no son los ajustes dimensionales menores en la base de sustentación del tractor, sino la interacción directa con el terreno; es decir, la magnitud de la pendiente absoluta combinada con el ángulo de trayectoria (o vector de avance) que mantiene el operador sobre la misma.
+
+
+![Plataforma para pruebas de vuelco de la Universidad Libre de Bolzano. (Tomado de G Carabin 2023)](PlataformaVuelco.png)
+
+![Distintos angulos y direccion de trayecto. (Tomado de Renius 2020)](AngulosTractor.png)
+
 # Objetivos
 
 ## Objetivo General
-Programar y desarrollar un complemento (plugin) en lenguaje Python para ser implementado de forma nativa dentro del Sistema de Información Geográfica QGIS.
+Programar y desarrollar un complemento (plugin) en lenguaje Python para la visualization de zonas de riesgo de volcamiento en tractores agrícolas.
 
 ## Objetivos Específicos
-* Integrar librerías especializadas en el procesamiento y análisis de datos geoespaciales.
-* Automatizar la ingesta de Modelos Digitales de Elevación (DEM) a partir de imágenes gratuitas que no requieran credenciales de acceso, específicamente los datos provenientes de la Misión Topográfica Radar Shuttle (SRTM).
+
+* Integrar librerías especializadas en el procesamiento y análisis de datos geoespaciales, junto con  conceptos de mecánica.
+
+* Agilizar la ingesta de Modelos Digitales de Elevación (DEM) a partir de imágenes gratuitas, específicamente los datos provenientes de la Misión Topográfica Radar Shuttle (SRTM).
+
 * Poner el complemento a disposición de la comunidad global de usuarios de QGIS bajo un modelo de código abierto (Open Source), fomentando el paradigma de la ciencia abierta (Open Science).
 
 # Área de Estudio
@@ -40,7 +50,7 @@ La versatilidad de la herramienta desarrollada permite que el área de estudio a
 
 # Fuentes de Datos
 
-El sistema se alimenta principalmente del uso de imágenes gratuitas de la misión topográfica SRTM, lo que hace posible acceder a los datos de elevación y generar automáticamente subproductos espaciales como curvas de nivel y modelos de sombreado (hillshade) dentro del mismo complemento. Por defecto, los parámetros cinemáticos integrados en el algoritmo corresponden al modelo de tractor analizado en el estudio italiano de referencia. Para garantizar la adaptabilidad del modelo a otros vehículos, la interfaz incluye un esquema ilustrativo del centro de gravedad y su distancia a los ejes, guiando al usuario para que pueda medir e ingresar las dimensiones físicas de cualquier tractor de interés.
+El sistema se alimenta principalmente de datos altimétricos provenientes de la misión topográfica SRTM (Shuttle Radar Topography Mission). Para garantizar la estabilidad multiplataforma del complemento y evitar dependencias de software de terceros, la descarga de estos modelos de elevación se realiza directamente a través de la API REST del repositorio global OpenTopography. Para facilitar el uso inmediato de la herramienta, el código integra por defecto una credencial de acceso (API Key) del desarrollador; no obstante, debido a las restricciones de cuota y límites de descarga del servidor, la interfaz incorpora un campo opcional donde el usuario puede ingresar su propia clave personal gratuita, asegurando así la operatividad ininterrumpida del sistema. A partir de esta información topográfica, el complemento genera automáticamente subproductos espaciales como curvas de nivel, mapas de pendiente absoluta y modelos de sombreado (hillshade). Por defecto, los parámetros cinemáticos integrados en el algoritmo corresponden al modelo de tractor analizado en el estudio italiano de referencia. Para garantizar la adaptabilidad del modelo a otros vehículos, la interfaz incluye un esquema ilustrativo del centro de gravedad y su distancia a los ejes, guiando al usuario para que pueda medir e ingresar las dimensiones físicas de cualquier tractor de interés.
 
 # Metodologia y Código:
 
@@ -84,157 +94,357 @@ Este modelo matemático es el núcleo del motor de cálculo del complemento desa
 Utilizando un dato empírico y un datos obtenido de manera teórica para el mismo angulo, se utiliza el porcentaje de diferencia como un factor de seguridad haciendo que cada angulo encontrado sea multiplicado por 0.85. Esto, dado que la obtención teórica del mismo angulo obtenido de manera experimental sobre estima el valor del angulo. 
 
 para el caso debería volcar en lateral a los $30.44^\circ$.Sin embargo, el laboratorio dice que volcó a los $26.25^\circ$. Esa diferencia de $\approx 4.2^\circ$.
-Sin embargo se utiliza un 15% menos para evitar problemas con obstáculos o baches imperceptibles con la resolucion de las imágenes. 
+Sin embargo se utiliza un 15% menos para evitar problemas con obstáculos o baches imperceptibles con la resolution de las imágenes. 
 
 
 !["Esquemas de las dimensiones para el tractor Extraído de Carabin Et. al"](dimensiones.png)
 
 # Metodología y Entorno de Desarrollo
 
-## Entorno de Programación y Prototipado Inicial
-El desarrollo del algoritmo se ejecutó bajo una estrategia de dos fases consecutivas: prototipado de bajo acoplamiento y migración a entorno de producción de escritorio. 
+## Metodología de Desarrollo y Entornos de Validación
+El desarrollo del algoritmo se ejecutó bajo una estrategia estructurada en dos fases consecutivas: prototipado de bajo acoplamiento y migración a un entorno de producción de escritorio con un estricto enfoque multiplataforma.
 
-En la primera fase, se empleó la plataforma basada en la nube **Google Colab** como entorno de desarrollo preliminar. Esta herramienta facilitó la exploración y validación rápida de la lógica matemática del modelo, permitiendo la manipulación de arreglos matriciales de datos de elevación. A partir de la obtención de un script estable en Google Colab, se procedió a utilizar scripts dentro de QGIs para ver como se comportaba el script sin el uso de ninguna interfaz gráfica. Mas tarde se implementaría la interfaz de usuario en QGIS. La version de QGIS a utilizar fue Solothurn 3.44 en un Sistema Operativo Linux Ubuntu 22.04. Considerando ambas opciones como las mas estables.
+En la primera fase, se empleó la plataforma basada en la nube Google Colab como entorno de desarrollo preliminar. Esta herramienta facilitó la exploración, depuración y validación rápida de la lógica matemática del modelo, permitiendo la manipulación eficiente de arreglos matriciales para los datos de elevación. Una vez consolidada la estabilidad del script matemático en la nube, se procedió a realizar pruebas de ejecución desacopladas (en modo headless) directamente dentro de la consola de Python de QGIS. Esta etapa intermedia permitió evaluar de forma pura el comportamiento de las funciones de geoprocesamiento y la interacción con los algoritmos de la caja de herramientas, de manera previa e independiente al diseño de la interfaz gráfica de usuario.
 
+La segunda fase consistió en la integración formal del código dentro del ecosistema de complementos de QGIS mediante la construcción dinámica de la interfaz basada en PyQt. Aunque los ensayos iniciales de compatibilidad se llevaron a cabo en el sistema operativo Linux Ubuntu 22.04, la fase crítica de consolidación, optimización y pruebas de estrés se extendió sistemáticamente hacia el sistema operativo Windows 10.
 
-## Arquitectura del Complemento en QGIS:
-El conjunto total de las librerías utilizadas en el script de prueba son las siguientes:
-
-```{python}
-#| eval: false
-
-import os
-import math
-import elevation
-from qgis.PyQt.QtWidgets import (QDialog, QVBoxLayout, QFormLayout, 
-                                 QLineEdit, QPushButton, QMessageBox, QLabel)
-from qgis.PyQt.QtGui import QColor, QPixmap
-from qgis.PyQt.QtCore import Qt
-from qgis.gui import QgsMapToolExtent
-from qgis.core import QgsProject, QgsRasterLayer, QgsVectorLayer, QgsPalettedRasterRenderer
-from qgis.utils import iface
-import processing 
-
-```
-
-Cuando se ha obtenido una interfaz gráfica a partir de código dentro de QGIS es cuando se decide crear un plugin. Este plugin para empezar se utilizó otro plugin el cual fue pensado para crear plugins rápidamente. El nombre de esta herramienta es plugin builder 3. Con este se crearon distintos archivos clave para la creación del plugin de riesgo de vuelco de tractores. Al ejecutarlo se piden distintos tipos de información como los links de Github o de cualquier otra pagina que aloja el repositorio remoto. 
-
-![Ventana para metadatos del plugin usando (Plugin Builder 3)](pluginBuilderLinks.png)
-
-Una vez completado se tienen archivos disponibles para ser modificados. Ademas de un icono temporal para verificar el funcionamiento del plugin en QGIS.
-
-Sin embargo se obvia el uso de esta herramienta y se continuó con el uso del script. Inyectando el código en los archivos correspondientes.
-
-Una vez se modifican estos archivos, se creó una cuenta en OSGeo par poder subir el plugin a la tienda de plugins de QGIS. Se debe tener en cuenta que para esto es necesario pasar por varios filtros de seguridad automáticos de la plataforma y uno por parte de un administrador. 
-
-![Plugin en plataforma a la espera de aprobación](PluginOnSite.png)
-
-![80% en el security check](80Passed.png)
-
-![100% en el security check, listo para ser revisado por un humano](100Passed.png)
+Esta validación multiplataforma se ejecutó de manera específica sobre el entorno de QGIS 3.4 "Bratislava". La inclusión de este entorno de producción masivo fue fundamental para identificar y resolver asimetrías operativas entre sistemas operativos, particularmente en lo respectivo a la gestión de permisos de escritura, la declaración de rutas absolutas y el comportamiento de las solicitudes de red para la descarga de datos topográficos. Como resultado, la transición desde un prototipo en la nube hacia una herramienta integrada en Windows 10 y QGIS 3.4 garantizó la resiliencia, portabilidad y estabilidad del complemento en los entornos de escritorio más extendidos entre los usuarios finales.
 
 
-## Flujo de Procesamiento Geoespacial y Captura de Datos
+## Estructura y Lógica de Inicialización del Complemento
+La arquitectura del complemento centraliza toda la operabilidad dentro de una única clase maestra denominada `TractorRiskDialog`, la cual hereda directamente de la clase base `QDialog`. Esta relación de herencia algorítmica es fundamental, ya que `QDialog` pertenece a la librería PyQt (el marco de trabajo de interfaces gráficas empleado nativamente por QGIS) y provee la estructura predefinida para construir ventanas de diálogo independientes. Al adoptar esta herencia, el complemento adquiere de forma automática los comportamientos y propiedades de una ventana flotante —tales como la gestión de diseños espaciales (layouts), el control de visibilidad, el redimensionamiento y el manejo de eventos de cierre— integrándose de manera transparente con la interfaz principal del Sistema de Información Geográfica. Durante la instanciación de esta clase, el método constructor se encarga de preparar el entorno de memoria, definir las rutas del sistema y establecer los enlaces lógicos (eventos) antes de que el usuario interactúe con la herramienta. Esta configuración inicial se divide en las siguientes secciones funcionales:
 
-El flujo metodológico implementado para la generación automatizada de la zonificación de riesgo consta de cuatro etapas secuenciales, operadas directamente desde la interfaz gráfica del plugin:
+### Creación de un directorio temporal seguro (Create a safe temporary directory)
+Para el correcto funcionamiento de los algoritmos de geoprocesamiento (GDAL), el sistema necesita escribir y leer constantemente archivos físicos (modelos de elevación, sombras, matrices de reclasificación). Se implementó una lógica de asignación de rutas relativas al directorio raíz del usuario (`os.path.expanduser('~')`). Esta decisión arquitectónica garantiza que el complemento tenga siempre los permisos de escritura necesarios sin importar el sistema operativo (Windows, macOS o Linux) y evita colapsos por restricciones de administrador al crear la carpeta de salida  `Tractor_Risk_Output`.
 
-![Flujo para el uso del plugin](mermaidFlow.png)
+### Definición de parámetros del vehículo (Tractor Inputs)
+En esta sección se inicializan en la memoria temporal las variables destinadas a capturar los parámetros cinemáticos y físicos del vehículo agrícola. Estas variables almacenan valores críticos como las coordenadas del Centro de Gravedad (CoG), el ancho de trocha y la distancia entre ejes, los cuales constituyen los insumos matemáticos fundamentales para que el motor de cálculo ejecute posteriormente las ecuaciones trigonométricas de estabilidad estática.
 
-### Entrada de Parámetros del Vehículo
-La interfaz gráfica dispone de campos de entrada numéricos donde el operador ingresa los parámetros físicos del tractor:
-* Altura del Centro de Gravedad ($CoG_z$).
-* Coordenada longitudinal del centro de masa hacia el eje trasero ($CoG_x$).
-* distancia desde el centro de gravedad en y $CoG_y$ hacia el eje longitudinal.
-* Ancho de trocha del eje ($t$).
-* Longitud del eje hasta el frente ($L$)
+### Gestión de credenciales de acceso (API Key Input)
+Dado que la adquisición del Modelo Digital de Elevación (DEM) depende de una API REST externa (OpenTopography) sujeta a cuotas de uso, se integró un módulo para la recepción de credenciales. La implementación de este campo previene el bloqueo del complemento; si el token integrado por defecto en el código agota su límite de peticiones, el sistema permite que el investigador o usuario final introduzca su propia API Key, garantizando la disponibilidad ininterrumpida de las descargas topográficas.
 
-Para guiar al usuario en la toma de mediciones reales en campo, el diálogo incluye un esquema técnico ilustrativo basado en las configuraciones mecánicas de referencia.
+![Ventana de advertencia de limite de descargas](APILimit.png)
+
+### Definición espacial y área de estudio (Basemap and Bounding Box Section)
+Para delimitar la zona de cálculo, se estructuró un bloque lógico que enlaza la interfaz con el lienzo del mapa de QGIS (Map Canvas). En lugar de exigir al usuario la digitación manual de coordenadas, se programó un sistema de captura geométrica (Bounding Box). Esta sección se encarga de habilitar la escucha de eventos espaciales, de modo que al interactuar con el mapa, el sistema extrae automáticamente las coordenadas máximas y mínimas (X, Y) requeridas para formular la petición de descarga del terreno.
+
+### Esquema dinámico de referencia (Tractor Image Section & Dynamic Folder Path)
+Para mitigar el riesgo de introducción de datos erróneos por parte del operador humano, se incorporó una directriz visual con las cotas del tractor. La carga de este recurso gráfico se realiza mediante un método de búsqueda dinámica de rutas (`os.path.dirname(__file__)`). El uso de la variable de sistema `__file__` asegura que el código detecte automáticamente la ubicación de instalación del complemento en el disco duro, permitiendo que la imagen se renderice de manera robusta y sin errores de ruta no encontrada (File Not Found), independientemente de la máquina donde se ejecute el software.
 
 ![Ventana del plugin](ventanaPlugin.png)
 
-### 1. Definición Dinámica del Área de Interés (Bounding Box)
-Para optimizar el consumo de recursos computacionales y el tiempo de descarga, el complemento faculta al usuario para delimitar geométricamente su zona de trabajo. A través de la interfaz, se puede extraer un cuadro delimitador (*Bounding Box*) interactivo capturando las coordenadas extremas (longitud mínima, latitud minima, longitud max, latitud máxima) directamente de la extensión del lienzo (*canvas*) activo en QGIS. Cabe destacar, que si el usuario prefiere, puede usar el botón que carga un mapa como capa para asi tener mayor precisión al delimitar el area de interés
+### Disparador del motor de cálculo (Run Button)
+Finalmente, se instancia el evento disparador principal del flujo de trabajo. Más allá de ser un elemento de la interfaz, este componente actúa como el nodo de conexión final. Su función técnica es interceptar la señal de ejecución por parte del usuario y derivarla al método central `run_analysis()`, cerrando la fase de inicialización y dando inicio a la validación de datos, la descarga de internet, las operaciones matemáticas y el geoprocesamiento nativo.
+
+
+
+## Métodos Operativos y Lógica de Ejecución
+La funcionalidad del complemento se encuentra modularizada en métodos específicos dentro de la clase `TractorRiskDialog`. Esta estructura basada en programación orientada a objetos (POO) y guiada por eventos (event-driven) permite separar la interacción del usuario de los cálculos matemáticos y del geoprocesamiento profundo. A continuación, se detallan las funciones estructuradas en el código:
+
+### Método `activate_map_tool(self)`
+Este método actúa como un interruptor de contexto espacial. Se activa al presionar el botón de selección de área y su propósito es transferir el control desde la ventana flotante del complemento hacia el lienzo del mapa de QGIS (Map Canvas). Para lograrlo, oculta temporalmente la interfaz gráfica (`self.hide()`), guarda en memoria la herramienta que el usuario estaba utilizando previamente y reemplaza el cursor por una instancia de `QgsMapToolExtent`, la cual habilita el dibujo interactivo de rectángulos sobre la cartografía base.
+
+
+### Método on_bbox_drawn(`self, extent`)
+Esta función es el receptor directo (slot) del evento de dibujo iniciado por el método anterior. Su función es procesar las coordenadas espaciales capturadas.
+
+* **Argumento `extent`:** Representa el objeto geométrico en crudo (el rectángulo con sus cuatro vértices) que el usuario acaba de dibujar. Es alimentado automáticamente por el motor de QGIS en el instante exacto en que el usuario suelta el clic del ratón al terminar de delinear el área.
+
+* **Procesamiento interno:** Dado que los usuarios pueden estar trabajando en diversos Sistemas de Referencia de Coordenadas (CRS, como proyecciones UTM en metros), este método intercepta el `extent` y verifica si coincide con el estándar WGS84 (EPSG:4326). De ser necesario, aplica una reproyección al vuelo mediante `QgsCoordinateTransform`. Finalmente, guarda las coordenadas transformadas en grados decimales, formatea los números para mostrarlos en la interfaz y restaura la ventana del complemento y el cursor original.
+
+
+### Método `load_satellite_map(self)`
+Se trata de una función auxiliar diseñada para proveer contexto geográfico al usuario antes de la selección del área de estudio. Al ejecutarse, estructura una conexión web (URL) hacia los servidores de mapas de mosaicos XYZ de Esri (World Imagery). El método crea una capa ráster virtual (`QgsRasterLayer`) en memoria y evalúa su validez de conexión. Si la respuesta del servidor es positiva, inyecta la imagen satelital directamente en el panel de capas del proyecto activo, emitiendo una notificación visual de éxito.
+
+### Método `apply_risk_style(self, layer_path, layer_name, q1, q2, q3)`
+Este es el motor de renderizado y simbología cartográfica. Su función es tomar los mapas crudos resultantes del procesamiento y aplicarles una semántica visual comprensible (paleta de semáforo).
 
 ![Selección del bounding box y su resultado luego de la ejecución del código con el modelo matemático](bboxResult.png)
 
-```{python}
-#| eval: false
- # Bounding Box
-        self.in_bbox = QLineEdit("")
-        self.in_bbox.setPlaceholderText("Click below to capture the area...")
-        self.btn_draw_bbox = QPushButton("2. Select Area (BBox) on Map")
-        self.btn_draw_bbox.clicked.connect(self.activate_map_tool)
-        form_layout.addRow(self.btn_draw_bbox, self.in_bbox)
-        layout.addLayout(form_layout)
-```
+* **Argumentos layer_path y layer_name:** Son cadenas de texto que indican la ruta física del archivo generado en el disco duro y el nombre con el que aparecerá en el panel de QGIS, respectivamente.
 
-### Ingesta Automatizada del Modelo Digital de Elevación (DEM)
-Se realiza una petición automatizada a los servidores globales para realizar la descarga del Modelo Digital de Elevación proveniente de la Misión Topográfica Radar Shuttle (**SRTM**), con una resolución espacial de 30 metros. Esta descarga no requiere de credenciales ni tokens de acceso por parte del usuario, garantizando la viabilidad y reproducibilidad del análisis en cualquier región geográfica del planeta de manera inmediata.
+* **Argumentos q1, q2, q3:** Son valores numéricos de punto flotante que representan los tres tercios exactos del límite de vuelco calculado para el tractor en un eje específico.
 
+* **Alimentación:** Estos cinco argumentos son suministrados cíclicamente por el método principal (run_analysis) justo después de que este termina de procesar cada mapa de riesgo (lateral, frontal o trasero).
 
-### Ejecución del Motor de Cálculo y Reclasificación Raster
-Al activar el procesamiento, el algoritmo evalúa la matriz del DEM y ejecuta de manera secuencial los siguientes subprocesos numéricos:
-* **Cálculo de Pendientes:** Se genera una capa intermedia ráster que representa la inclinación del terreno expresada en grados sexagesimales.
-* **Evaluación Umbral:** Se calcula el ángulo crítico de vuelco ($\alpha$) utilizando la formulación trigonométrica estática. Posteriormente, se aplica un análisis condicional  píxel a píxel que compara la inclinación real del terreno contra el límite permisible del vehículo.
-* **Zonificación de Riesgo:** El ráster resultante se reclasifica categóricamente en tres niveles de susceptibilidad operacional, codificados mediante una rampa de color estandarizada para una rápida interpretación visual en campo:
+* **Procesamiento interno:** El método instancia un QgsPalettedRasterRenderer e inyecta una matriz de colores RGBA con transparencia. Clasifica los píxeles utilizando los umbrales recibidos: desde transparente para la zona segura (menor a q1), naranja y rojo para las precauciones, hasta rojo oscuro para la zona de vuelco inminente (mayor a q3).
 
-* **Zona sin color (Segura):** Pendientes significativamente inferiores a un tercio del ángulo crítico de vuelco lateral o longitudinal.
+### Método `run_analysis(self)`
+Constituye el núcleo algorítmico y geoprocesador del complemento. Se activa con el botón de ejecución final y orquesta todo el flujo de trabajo bajo un esquema de control de errores (try-except). Su secuencia operativa se desarrolla en las siguientes fases:
 
-* **Zona Naranja (Precaución):** Pendientes que se aproximan a los límites de estabilidad estática y donde las maniobras dinámicas requieren reducción de velocidad (de un tercio del angulo a dos tercios del angulo critico de vuelco).
-    
-* **Zona Roja (Alto Riesgo):** Pendientes que se encuentran entre el angulo critico y dos tercios del angulo critico.
+* **Validación y Lectura:** Confirma que el área espacial haya sido seleccionada y extrae los parámetros mecánicos del tractor ingresados en la interfaz, convirtiéndolos a valores numéricos.
 
-* **Zona Roja Obscura (Vuelco inminente)** Pendientes mayores o iguales al angulo de critico de vuelco
+* **Cálculo Cinemático:** Ejecuta el modelo trigonométrico de estabilidad estática. Emplea la función arco tangente (`math.atan`) considerando el centro de gravedad, la distancia a los ejes y el ancho de la trocha, aplicando adicionalmente un factor de seguridad del 85% para castigar las irregularidades del terreno real.
 
+* **Adquisición de Datos:** Configura la petición HTTP hacia la API de OpenTopography, inyectando las coordenadas y gestionando dinámicamente las credenciales (API Key). Descarga de forma segura el Modelo Digital de Elevación (DEM), interceptando explícitamente códigos de error (HTTPError 401, 403, 429) para alertar al usuario en caso de agotar la cuota de descargas.
 
-
-```{python}
-#| eval: false
-# Mathematics
-safety_factor = 0.85 
-A_lateral = math.degrees(math.atan(((t_front / 2.0) - abs(y_cog)) / z_cog)) * safety_factor
-A_rear = math.degrees(math.atan(x_cog / z_cog)) * safety_factor
-A_front = math.degrees(math.atan((L - x_cog) / z_cog)) * safety_factor
-            
-limits = {
-    'Lateral': (A_lateral/3.0, 2.0*A_lateral/3.0, A_lateral),
-    'Rear': (A_rear/3.0, 2.0*A_rear/3.0, A_rear),
-    'Front': (A_front/3.0, 2.0*A_front/3.0, A_front)
-}
-
-```
-
-### Generación de Subproductos Topográficos de Soporte
-Con el fin de proveer un contexto geográfico más intuitivo al operador o al planificador de trayectorias autónomas, el motor del complemento automatiza la creación de capas vectoriales y ráster complementarias dentro de la misma rutina de cálculo:
-* **Modelo de Sombreado (Hillshade):** Facilita la visualización tridimensional del relieve y la percepción de las microtopografías del terreno.
-* **Curvas de Nivel (Contornos):** Isolíneas de elevación que permiten correlacionar los gradientes de riesgo con cotas altimétricas específicas.
+* **Geoprocesamiento Secuencial (GDAL):** Empleando el entorno `processing.run` de QGIS, ejecuta de manera desatendida rutinas nativas en C++ para derivar modelos de sombras (hillshade), curvas de nivel y el mapa continuo de pendientes en grados absolutos.
 
 ![Capas extra en caso de que el usuario quiera corroborar algunos datos](hillshade.png)
 
+* **Discretización (Reclasificación):** A través de un bucle iterativo, evalúa el mapa de pendientes contra los límites mecánicos del vehículo generados en el paso 2, creando mapas de riesgo independientes (lateral, frontal, trasero) y pasándolos finalmente al método de estilizado (`apply_risk_style`) para su visualización definitiva.
+
 El código completo se puede encontrar en: [https://github.com/jeibogo/tractor_risk.git](https://github.com/jeibogo/tractor_risk.git)
+
+# Proceso de Desarrollo y Publicación de Plugins en QGIS
+
+El estándar en la industria para el desarrollo de nuevas herramientas en QGIS es utilizar un complemento generador denominado "Plugin Builder". A continuación, se detalla el procedimiento completo desde su instalación hasta la publicación oficial.
+
+## Fase 1: Instalación de Plugin Builder
+
+Para comenzar, es necesario instalar el constructor de plugins:
+* Dirigirse a la pestaña superior de QGIS: **Complementos > Administrar e instalar complementos**.
+* Asegurarse de estar en la pestaña "Todos", buscar "Plugin Builder 3" e instalarlo.
+
+![Instalar Plugin Builder](imagenes_proceso_plugin/0_Instalar_plugin_Builder.png)
+
+## Fase 2: Configuración Inicial del Plugin
+
+Una vez instalado, se selecciona el ícono de Plugin Builder en la barra de herramientas (representado por un mazo y una llave inglesa) para abrir el formulario de configuración. 
+
+![Formulario de datos del autor](imagenes_proceso_plugin/1_formulario_datos_autor_plugin_builder.png)
+
+Se deben diligenciar las casillas con la siguiente información:
+
+* **Class name:** Nombre interno de la clase en Python, sin espacios (ej. `PluginEjemplo`).
+
+* **Plugin name:** Nombre público que visualizarán los usuarios (ej. `plugin ejemplo`).
+
+* **Description:** Breve explicación de la herramienta.
+
+* **Module name:** Nombre de la carpeta y primera parte del nombre del archivo principal *Dialog.py, en minúsculas y con guiones bajos (ej. `nombre_para_el_archivo_python`).
+
+* **Author / Email:** Nombre del desarrollador y correo electrónico. 
+
+Respecto al correo, este será público en el archivo de metadatos y en el repositorio mundial. Se utiliza para soporte técnico y reporte de fallos (bugs). Se recomienda crear un correo exclusivo de desarrollador para mantener el profesionalismo y organizar los proyectos.
+
+![Descripción del plugin](imagenes_proceso_plugin/2_descripcion_plugin.png)
+
+En las siguientes pantallas, se define el texto descriptivo breve ("About") y se selecciona la plantilla:
+* **Template:** Elegir "Tool button with dialog" para que la herramienta se ejecute en una ventana emergente.
+
+![Tipo de plugin](imagenes_proceso_plugin/3_tipo_de_plugin.png)
+
+* **Menu:** Clasificar el plugin (ej. "Raster" o "Plugins").
+* **Files:** Dejar las opciones por defecto marcadas.
+
+![Archivos a crear](imagenes_proceso_plugin/4_seleccionar_archivos_a_crear.png)
+
+* **Publicación:** Se solicitan enlaces para el repositorio de código y el rastreador de errores ("Bug tracker"). Es posible utilizar enlaces temporales hacia plataformas como GitHub si aún no se tiene el ecosistema completo.
+* **Tags:** Palabras clave separadas por comas para facilitar la búsqueda en QGIS.
+* **Experimental:** Es fundamental marcar la casilla "Flag the plugin as experimental". Las primeras versiones de software deben lanzarse en fase Beta para advertir a los usuarios que la herramienta está en pruebas.
+
+![Repositorio y tags](imagenes_proceso_plugin/5_plugin_repositorio_y_tags.png)
+
+Finalmente, se selecciona un directorio temporal para guardar la estructura autogenerada.
+
+![Selección de carpeta](imagenes_proceso_plugin/6_seleccion_carpeta_plugin.png)
+
+## Fase 3: Generación y Compilación de Recursos
+
+Al finalizar el asistente, QGIS mostrará una advertencia indicando que el compilador de recursos `pyrcc5` no fue encontrado. Esto ocurre porque el programa genera un archivo `resources.qrc` con la información de los íconos, pero Python requiere su traducción a un archivo `resources.py`.
+
+Para compilar manualmente en entornos Linux, se ejecutan los siguientes comandos en la terminal:
+
+    sudo apt update
+    sudo apt install pyqt5-dev-tools
+
+Posteriormente, se debe navegar hacia la carpeta generada:
+
+    cd /ruta/hacia/el/plugin/tractor_risk
+
+Y ejecutar el comando de compilación:
+
+    pyrcc5 -o resources.py resources.qrc
+
+La aparición del nuevo archivo `resources.py` confirma el éxito de la operación.
+
+## Fase 4: Integración con QGIS (Enlace Simbólico)
+
+Para evitar copiar y pegar la carpeta del plugin manualmente cada vez que se modifique el código, se recomienda crear un "Enlace Simbólico" (symlink) en Linux. Esto permite a QGIS leer en tiempo real los cambios realizados en el directorio de desarrollo.
+
+El comando a ejecutar sigue esta estructura, apuntando a la ruta donde QGIS almacena los plugins:
+
+    ln -s /ruta/absoluta/al/plugin /home/usuario/.local/share/QGIS/QGIS3/profiles/default/python/plugins/nombre_plugin
+
+![Carpeta creada y enlace simbólico](imagenes_proceso_plugin/7_carpeta_creada_enlace_simbolico.png)
+
+Luego de esto, se reinicia QGIS, se busca el plugin en el administrador y se activa.
+
+![Verificación en el gestor](imagenes_proceso_plugin/8_verificacion_plugin_en_gestor_plugins.png)
+
+![Verificación de botón en barra](imagenes_proceso_plugin/9_verificacion_boton_plugin_barra.png)
+
+## Fase 5: Anatomía del Plugin y Diseño de Interfaz
+
+La carpeta generada contiene archivos esenciales para el funcionamiento:
+
+* `metadata.txt`: Contiene la información de identidad, tags y versiones de QGIS compatibles.
+
+* `__init__.py`: Indica a QGIS que el directorio es un complemento válido.
+
+* `nombre_plugin.py`: Inicializa la herramienta y conecta el botón de QGIS con el código.
+
+* `nombre_plugin_dialog.py`: Controla la lógica y eventos de la ventana.
+
+* `nombre_plugin_dialog_base.ui`: Archivo visual que define la ubicación de los elementos gráficos.
+
+![Ventana simple autogenerada](imagenes_proceso_plugin/10_ventana_simple_autogenerada.png)
+
+![Comparación de archivos](imagenes_proceso_plugin/11_comparacion_archivos_basura_ini_luego_borrados.png)
+
+En el desarrollo profesional, la interfaz de usuario se diseña visualmente mediante un software incluido en QGIS llamado Qt Designer, abriendo el archivo `.ui`.
+
+![Archivo UI para QtDesigner](imagenes_proceso_plugin/15_archivo_ui_para_qtdesigner.png)
+
+![Archivo Dialog Auto](imagenes_proceso_plugin/12_archivo_dialog_auto.png)
+
+![Archivo PY llama a clase](imagenes_proceso_plugin/13_archivo_py_llama_a_clase_dialog.png)
+
+En caso de no utilizar Qt Designer y preferir construir la interfaz puramente con código Python, es necesario modificar los archivos autogenerados. Esto implica cambiar el nombre de la clase agregando el sufijo "Dialog", garantizar que las importaciones concuerden, y eliminar los llamados al archivo `.ui`.
+
+![Cambiar nombre clase Dialog](imagenes_proceso_plugin/14_asegurarse_cambiar_nombre_clase_a_dialog_sufijo.png)
+
+![Eliminar llamado a UI](imagenes_proceso_plugin/16_asegurar_eliminar_llamado_a_ui.png)
+
+![Ejemplo código sin UI](imagenes_proceso_plugin/17_ejemplo_codigo_clase_sin_llamado_ui.png)
+
+## Fase 6: Configuración del Repositorio y Licencia
+
+Antes de empaquetar el plugin para su publicación, se debe crear un archivo `.gitignore` para omitir archivos compilados, configuraciones locales, carpetas de resultados temporales y otros elementos autogenerados que no deben subirse al repositorio. Se sugiere eliminar carpetas como `help/` y `scripts/` para evitar falsos positivos en el chequeo de seguridad.
+
+Ejemplo de `.gitignore`:
+
+    __pycache__/
+    *.pyc
+    *.pyo
+    *.pyd
+    .vscode/
+    .idea/
+    .DS_Store
+    Tractor_Risk_Output/
+    *.bak
+    *_copia.py
+    plugin_upload.py
+    pb_tool.cfg
+    Makefile
+    help/
+    scripts/
+
+Adicionalmente, se debe generar un archivo llamado `LICENSE` en la raíz del proyecto. Un modelo estándar es la GNU General Public License:
+
+    Tractor Rollover Risk Zoning Plugin for QGIS
+    Copyright (C) 2026 [Nombre del Autor]
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 2 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+    GNU General Public License for more details.
+
+## Fase 7: Cuenta OSGeo y Carga del Plugin
+
+Para publicar en el repositorio de QGIS, es mandatorio crear una cuenta en OSGeo (https://id.osgeo.org/ldap/create). En este proceso se solicitan enlaces del repositorio y se utiliza una plantilla de correo para generar un "mantra" de seguridad. Los datos ingresados (como el correo) deben concordar con la información de los metadatos del plugin.
+
+![Formulario OSGeo](imagenes_proceso_plugin/19_OSGeo_formulario.png)
+
+![Botón plantilla correo](imagenes_proceso_plugin/20_OSGeo_boton_generar_correo_plantilla.png)
+
+![Correo plantilla](imagenes_proceso_plugin/21_OSGeo_correo_plantilla_publicar_plugin.png)
+
+![Mantra OSGeo](imagenes_proceso_plugin/18_OSGeo_mantra.png)
+
+![Correo regreso con mantra](imagenes_proceso_plugin/22_correo_regreso_con_mantra.png)
+
+Una vez registrada la cuenta, se accede a https://plugins.qgis.org/, se ingresa a "My plugins" y se selecciona "Upload Plugin".
+
+Para la subida, se requiere un archivo ZIP. En lugar de comprimir la carpeta manualmente (lo que incluiría directorios pesados y basura local como `.git/`), se utiliza un comando de Git abriendo una terminal dentro de la carpeta del plugin para exportar únicamente los archivos rastreados:
+
+    git archive --format zip --output ../nombre_plugin.zip main
+
+Este archivo que se crea por fuera de la carpeta graicas a usar los dos puntos en la ruta. Este luego se arrastra a la plataforma web para iniciar el proceso.
+
+![Subir archivo ZIP](imagenes_proceso_plugin/23_subir_archivo_zip_comprimido.png)
+
+## Fase 8: Revisiones de Seguridad, Calidad y Aprobación
+
+Al subir el paquete, inicia un escaneo automático que evalúa las siguientes áreas:
+
+* **Secrets Detection:** Busca claves o contraseñas expuestas.
+
+* **Code Quality:** Evalúa las normativas de estilo (ej. evitar espacios al final de la línea, doble espacio antes de comentarios en línea, o separar adecuadamente el símbolo `#` del texto).
+
+* **File Permissions & Suspicious Files:** Inspecciona archivos que intenten ejecutar código de sistema o binarios no esperados.
+
+![Revisión de seguridad bloqueada](imagenes_proceso_plugin/24_primera_revision_bloqueo_por_seguridad.png)
+
+![Score 20% seguridad](imagenes_proceso_plugin/25_veinte_pociento_chequeo_seguridad.png)
+
+![Mensajes de problemas](imagenes_proceso_plugin/26_algunos_mensajes_de_problemas_encontrados.png)
+
+Las advertencias se mitigan corrigiendo el código o, en casos donde un falso positivo sea inevitable, agregando `# noqa` al final de la línea específica para indicar a los analizadores (como flake8) que ignoren la alerta. Por cada corrección, se debe actualizar la versión en el archivo `metadata.txt` y en los archivos que hagan referencia a estas versiones, documentar los cambios en el `README.md` (Changelog) y crear un nuevo archivo `.zip` para subir mediante la opción "Add version".
+
+![Nueva versión corregida](imagenes_proceso_plugin/27_subiendo_nueva_version_corregida.png)
+
+
+![Primera corrección subida](imagenes_proceso_plugin/28_primera_correcion_subida.png)
+
+
+![Correcciones satisfactorias](imagenes_proceso_plugin/29_correciones_satisfactorias.png)
+
+
+![100% pasa seguridad](imagenes_proceso_plugin/30_cien_porciento_pasa_seguridad.png)
+
+
+Cuando el código alcanza un estándar de calidad suficiente, el sistema emite notificaciones por correo y el plugin pasa a revisión manual por parte de un humano, proceso que demora alrededor de 4 días.
+
+![Preparando revisión humana](imagenes_proceso_plugin/31_correo_preparando_revision_humana.png)
+
+
+![Correo de aprobado](imagenes_proceso_plugin/32_correo_de_aprobado.png)
+
+Una vez aprobado, el complemento se hace público. No obstante, al haber sido publicado bajo la etiqueta de experimental, los usuarios finales deben ingresar a la configuración del gestor de plugins en QGIS y activar la opción de "mostrar también los complementos experimentales" para poder encontrarlo e instalarlo. Para garantizar un funcionamiento óptimo a nivel general, se recomienda probar la herramienta en sistemas operativos distintos al de desarrollo y en entornos con instalaciones mínimas de librerías.
+
+![Configuración plugins experimentales](imagenes_proceso_plugin/33_configuracion_para_ver_plugins_experimentales.png)
+
+
 
 # Resultados y Discusión
 
-## Análisis Comparativo de la Susceptibilidad al Vuelco Lateral y Longitudinal
+## Resultados y Discusión: Desempeño, Depuración y Publicación del Complemento
 
-Al evaluar las capas de zonificación generadas por el complemento en el área de estudio, se evidencia una asimetría crítica en el comportamiento del riesgo según el eje de análisis. Los mapas de susceptibilidad demuestran de manera consistente que el fenómeno de volcamiento lateral representa la condición más restrictiva para el tránsito seguro de la maquinaria, incrementando significativamente la extensión de las áreas de alto riesgo en comparación con el vuelco longitudinal.
+El complemento desarrollado demostró un comportamiento matemático preciso y congruente con los modelos teóricos de estabilidad estática proyectados. El motor de cálculo logró generar de manera satisfactoria las zonificaciones de riesgo y las representaciones espaciales requeridas para advertir sobre el límite de vuelco. Adicionalmente, el sistema probó su eficacia al procesar y disponibilizar capas topográficas complementarias tales como curvas de nivel, modelos de sombreado (hillshade) y mapas continuos de pendiente
 
-Debido a que el ancho de trocha es la dimensión más reducida del polígono de sustentación, el vector del peso —que actúa desde el centro de gravedad ($CoG$)— requiere de una inclinación angular mucho menor para intersectar y superar el límite de apoyo lateral.
+Durante las fases iniciales de desarrollo, el complemento presentó un rendimiento aparentemente estable; sin embargo, este comportamiento estuvo sesgado por la presencia de múltiples librerías de Python preinstaladas en el entorno de programación local. Al someter la herramienta a pruebas de estrés en un entorno de instalación limpia —es decir, computadoras sin dependencias de desarrollo previas para simular la experiencia de un usuario final— se evidenciaron excepciones críticas de ejecución.
 
-Es importante destacar que, desde la perspectiva de la mitigación del riesgo en campo, el ancho de trocha es un parámetro variable en muchos modelos de tractores mediante ajustes mecánicos. La ampliación de esta distancia transversal altera favorablemente las coordenadas relativas del centro de masa, aumentando el valor del ángulo límite $\alpha$ y reduciendo de forma directa la extensión de las zonas de alto riesgo.
+Uno de los conflictos técnicos más notables estuvo relacionado con el manejo de coordenadas y el método de obtención de los Modelos Digitales de Elevación (DEM). Inicialmente, la arquitectura integraba la librería externa `elevation`, la cual operaba de manera óptima en distribuciones de Linux, pero presentaba severas incompatibilidades en Windows debido a su dependencia subyacente de herramientas y comandos nativos de sistemas Unix. Para garantizar la interoperabilidad multiplataforma y evitar la creación de ramas de código bifurcadas según el sistema operativo, se determinó prescindir de dependencias de terceros. En su lugar, se implementó una solución nativa basada en `urllib` (una librería estándar incorporada en Python), logrando estandarizar las peticiones de descarga para ambos ecosistemas sin exigir configuraciones adicionales al usuario.
 
+Adicionalmente, se detectaron ineficiencias estructurales heredadas de la plantilla autogenerada por Plugin Builder 3. Dado que la arquitectura final del proyecto estipuló la programación de la interfaz gráfica directamente desde el código fuente de Python (dentro de la clase principal `*Dialog`) en lugar de utilizar constructores visuales externos como Qt Designer, diversos archivos de diseño (particularmente aquellos con extensión `.ui`) resultaron obsoletos. Se procedió a realizar una refactorización profunda para eliminar estos archivos redundantes y suprimir cualquier llamado nulo desde el código principal, optimizando así la limpieza y el peso del paquete final.
+
+Finalmente, la fase de despliegue y lanzamiento en el repositorio oficial de complementos de QGIS (OSGeo) implicó la superación de estrictas auditorías automáticas de calidad y seguridad. Durante este proceso, el validador estático interceptó vulnerabilidades potenciales de red, haciendo mandatorio el uso estricto del protocolo seguro HTTPS para cualquier solicitud de descarga del mapa topográfico. Un desafío logístico durante esta validación fue la restricción del motor de escaneo de la plataforma, el cual trunca los reportes de retroalimentación a un máximo de 20 advertencias por intento. Esta limitación impidió la visualización de la totalidad de las fallas en un único reporte, exigiendo la adopción de una metodología de depuración iterativa; el complemento debió ser corregido, empaquetado y recargado en múltiples ciclos hasta mitigar progresivamente todos los errores tipográficos, de estilo y de seguridad, logrando finalmente la aprobación para su publicación global.
 
 # Conclusiones
 
-En conclusion se puede decir que el plugin satisface la necesidad de un analisis veloz de el terreno con respecto a la la estabilidad de un cierto tipo de tractor o vehículo agrícola. Es bastante rapido en su ejecucion y da la posibilidad de crear un bounding box rapidamente sin necesidad de una imagen previamente descargada. Se hizo un intento de una funcionalidad en la que se obtiene un DEM descargado con anterioridad. Sin embargo, la resolución vs la rapidez con la que se pueden tomar decisiones no se puso por delante. 
+En conclusión, el complemento desarrollado satisface eficazmente la necesidad de ejecutar un análisis espacial ágil del terreno para evaluar la estabilidad de vehículos agrícolas. Su arquitectura computacional destaca por una ejecución eficiente, facilitando la delimitación de áreas de estudio mediante la captura interactiva de coordenadas (bounding box) en tiempo real, lo que elimina la dependencia de insumos cartográficos preprocesados por el usuario. Aunque durante la fase de diseño se contempló la funcionalidad de procesar Modelos Digitales de Elevación (DEM) descargados previamente de forma local, se priorizó la inmediatez en la toma de decisiones y la automatización del flujo de trabajo, subordinando el control manual de la resolución en favor de la operatividad integral de la herramienta.
 
-Hay que tener en cuenta, que las imágenes descargadas son gratuitas y están disponibles para todo el mundo. Esta es una diferencia clave con la descarga de bases de datos especializadas. Las imágenes en bases de datos distintas a la de la SRTM están disponibles en mayor resolucion solo para algunos paises y muchas veces son de uso exclusivo. La creacion de nuevas funcionalidades depende de el uso y las necesidades que emergen al ejecutar el plugin en distintos entorno. Se deja abierta la puerta para quien quiera utilizar el codigo y mejorar este plugin o crear nuevos a partir de este.
-
-Ademas, se cumple con la idea de generar un codigo que pasa por filtros de seguridad y calidad (PEP 8). Esto permite que la comunidad se acerque ya que el codio se mantiene de manera organizada y libre.
+Por otro lado, desde la perspectiva de la ingeniería de software, se concluye que el ciclo de desarrollo de estas herramientas requiere un proceso iterativo de liberación de versiones para consolidar un producto estable que atienda a la diversidad de ecosistemas de los usuarios finales. En este contexto, la participación activa de la comunidad (ecosistema Open Source) resulta indispensable para la identificación, reporte y depuración de excepciones operativas. Finalmente, la creación del complemento demostró la necesidad constante de establecer soluciones de compromiso (trade-offs) arquitectónicas; en diversas fases del desarrollo fue imperativo sacrificar ciertas comodidades menores en el flujo de trabajo del usuario a cambio de maximizar la escalabilidad, la compatibilidad multiplataforma y la mantenibilidad del código fuente, garantizando así la viabilidad del soporte técnico a largo plazo.
 
 # Bibliografía
 
 * **ISO 789-6:1982.** *Agricultural tractors — Test procedures — Part 6: Determination of centre of gravity*. International Organization for Standardization (ISO). Geneva, Switzerland.
+
+* **Renius, K. T. (2020).** Fundamentals of Tractor Design. Springer Nature Switzerland AG. https://doi.org/10.1007/978-3-030-32804-7
+
 * **Hibbeler, R. C. (2010).** *Ingeniería Mecánica: Estática*. 12ª Edición. Pearson Educación. México.
+
 * **Carabin Et. al.** INTEGRATED DETERMINATION OF TRACTOR CENTRE
 OF GRAVITY AND LATERAL ROLLOVER ANGLE.Free University of Bozen-Bolzano. Bolzano, Italy.
+
+* **Instituto Nacional de Seguridad y Salud Ocupacional [NIOSH].** (2001). Prevención de muertes y lesiones durante el vuelco de tractores (Publicación de NIOSH N.º 2001-146). 
+
+* **Centros para el Control y la Prevención de Enfermedades (CDC).** Recuperado de https://archive.cdc.gov/#/details?url=https://www.cdc.gov/spanish/niosh/docs/2001-146_sp/default.html
+

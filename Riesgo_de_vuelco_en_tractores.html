@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jeison Bogota">
-<meta name="dcterms.date" content="2026-05-25">
+<meta name="dcterms.date" content="2026-06-05">
 
 <title>Zonificación de riesgo de vuelco en tractores</title>
 <style>
@@ -21,40 +21,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -129,20 +95,39 @@ window.Quarto = {
   </ul></li>
   <li><a href="#metodología-y-entorno-de-desarrollo" id="toc-metodología-y-entorno-de-desarrollo" class="nav-link" data-scroll-target="#metodología-y-entorno-de-desarrollo">Metodología y Entorno de Desarrollo</a>
   <ul class="collapse">
-  <li><a href="#entorno-de-programación-y-prototipado-inicial" id="toc-entorno-de-programación-y-prototipado-inicial" class="nav-link" data-scroll-target="#entorno-de-programación-y-prototipado-inicial">Entorno de Programación y Prototipado Inicial</a></li>
-  <li><a href="#arquitectura-del-complemento-en-qgis" id="toc-arquitectura-del-complemento-en-qgis" class="nav-link" data-scroll-target="#arquitectura-del-complemento-en-qgis">Arquitectura del Complemento en QGIS:</a></li>
-  <li><a href="#flujo-de-procesamiento-geoespacial-y-captura-de-datos" id="toc-flujo-de-procesamiento-geoespacial-y-captura-de-datos" class="nav-link" data-scroll-target="#flujo-de-procesamiento-geoespacial-y-captura-de-datos">Flujo de Procesamiento Geoespacial y Captura de Datos</a>
+  <li><a href="#metodología-de-desarrollo-y-entornos-de-validación" id="toc-metodología-de-desarrollo-y-entornos-de-validación" class="nav-link" data-scroll-target="#metodología-de-desarrollo-y-entornos-de-validación">Metodología de Desarrollo y Entornos de Validación</a></li>
+  <li><a href="#estructura-y-lógica-de-inicialización-del-complemento" id="toc-estructura-y-lógica-de-inicialización-del-complemento" class="nav-link" data-scroll-target="#estructura-y-lógica-de-inicialización-del-complemento">Estructura y Lógica de Inicialización del Complemento</a>
   <ul class="collapse">
-  <li><a href="#entrada-de-parámetros-del-vehículo" id="toc-entrada-de-parámetros-del-vehículo" class="nav-link" data-scroll-target="#entrada-de-parámetros-del-vehículo">Entrada de Parámetros del Vehículo</a></li>
-  <li><a href="#definición-dinámica-del-área-de-interés-bounding-box" id="toc-definición-dinámica-del-área-de-interés-bounding-box" class="nav-link" data-scroll-target="#definición-dinámica-del-área-de-interés-bounding-box">1. Definición Dinámica del Área de Interés (Bounding Box)</a></li>
-  <li><a href="#ingesta-automatizada-del-modelo-digital-de-elevación-dem" id="toc-ingesta-automatizada-del-modelo-digital-de-elevación-dem" class="nav-link" data-scroll-target="#ingesta-automatizada-del-modelo-digital-de-elevación-dem">Ingesta Automatizada del Modelo Digital de Elevación (DEM)</a></li>
-  <li><a href="#ejecución-del-motor-de-cálculo-y-reclasificación-raster" id="toc-ejecución-del-motor-de-cálculo-y-reclasificación-raster" class="nav-link" data-scroll-target="#ejecución-del-motor-de-cálculo-y-reclasificación-raster">Ejecución del Motor de Cálculo y Reclasificación Raster</a></li>
-  <li><a href="#generación-de-subproductos-topográficos-de-soporte" id="toc-generación-de-subproductos-topográficos-de-soporte" class="nav-link" data-scroll-target="#generación-de-subproductos-topográficos-de-soporte">Generación de Subproductos Topográficos de Soporte</a></li>
+  <li><a href="#creación-de-un-directorio-temporal-seguro-create-a-safe-temporary-directory" id="toc-creación-de-un-directorio-temporal-seguro-create-a-safe-temporary-directory" class="nav-link" data-scroll-target="#creación-de-un-directorio-temporal-seguro-create-a-safe-temporary-directory">Creación de un directorio temporal seguro (Create a safe temporary directory)</a></li>
+  <li><a href="#definición-de-parámetros-del-vehículo-tractor-inputs" id="toc-definición-de-parámetros-del-vehículo-tractor-inputs" class="nav-link" data-scroll-target="#definición-de-parámetros-del-vehículo-tractor-inputs">Definición de parámetros del vehículo (Tractor Inputs)</a></li>
+  <li><a href="#gestión-de-credenciales-de-acceso-api-key-input" id="toc-gestión-de-credenciales-de-acceso-api-key-input" class="nav-link" data-scroll-target="#gestión-de-credenciales-de-acceso-api-key-input">Gestión de credenciales de acceso (API Key Input)</a></li>
+  <li><a href="#definición-espacial-y-área-de-estudio-basemap-and-bounding-box-section" id="toc-definición-espacial-y-área-de-estudio-basemap-and-bounding-box-section" class="nav-link" data-scroll-target="#definición-espacial-y-área-de-estudio-basemap-and-bounding-box-section">Definición espacial y área de estudio (Basemap and Bounding Box Section)</a></li>
+  <li><a href="#esquema-dinámico-de-referencia-tractor-image-section-dynamic-folder-path" id="toc-esquema-dinámico-de-referencia-tractor-image-section-dynamic-folder-path" class="nav-link" data-scroll-target="#esquema-dinámico-de-referencia-tractor-image-section-dynamic-folder-path">Esquema dinámico de referencia (Tractor Image Section &amp; Dynamic Folder Path)</a></li>
+  <li><a href="#disparador-del-motor-de-cálculo-run-button" id="toc-disparador-del-motor-de-cálculo-run-button" class="nav-link" data-scroll-target="#disparador-del-motor-de-cálculo-run-button">Disparador del motor de cálculo (Run Button)</a></li>
   </ul></li>
+  <li><a href="#métodos-operativos-y-lógica-de-ejecución" id="toc-métodos-operativos-y-lógica-de-ejecución" class="nav-link" data-scroll-target="#métodos-operativos-y-lógica-de-ejecución">Métodos Operativos y Lógica de Ejecución</a>
+  <ul class="collapse">
+  <li><a href="#método-activate_map_toolself" id="toc-método-activate_map_toolself" class="nav-link" data-scroll-target="#método-activate_map_toolself">Método <code>activate_map_tool(self)</code></a></li>
+  <li><a href="#método-on_bbox_drawnself-extent" id="toc-método-on_bbox_drawnself-extent" class="nav-link" data-scroll-target="#método-on_bbox_drawnself-extent">Método on_bbox_drawn(<code>self, extent</code>)</a></li>
+  <li><a href="#método-load_satellite_mapself" id="toc-método-load_satellite_mapself" class="nav-link" data-scroll-target="#método-load_satellite_mapself">Método <code>load_satellite_map(self)</code></a></li>
+  <li><a href="#método-apply_risk_styleself-layer_path-layer_name-q1-q2-q3" id="toc-método-apply_risk_styleself-layer_path-layer_name-q1-q2-q3" class="nav-link" data-scroll-target="#método-apply_risk_styleself-layer_path-layer_name-q1-q2-q3">Método <code>apply_risk_style(self, layer_path, layer_name, q1, q2, q3)</code></a></li>
+  <li><a href="#método-run_analysisself" id="toc-método-run_analysisself" class="nav-link" data-scroll-target="#método-run_analysisself">Método <code>run_analysis(self)</code></a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#proceso-de-desarrollo-y-publicación-de-plugins-en-qgis" id="toc-proceso-de-desarrollo-y-publicación-de-plugins-en-qgis" class="nav-link" data-scroll-target="#proceso-de-desarrollo-y-publicación-de-plugins-en-qgis">Proceso de Desarrollo y Publicación de Plugins en QGIS</a>
+  <ul class="collapse">
+  <li><a href="#fase-1-instalación-de-plugin-builder" id="toc-fase-1-instalación-de-plugin-builder" class="nav-link" data-scroll-target="#fase-1-instalación-de-plugin-builder">Fase 1: Instalación de Plugin Builder</a></li>
+  <li><a href="#fase-2-configuración-inicial-del-plugin" id="toc-fase-2-configuración-inicial-del-plugin" class="nav-link" data-scroll-target="#fase-2-configuración-inicial-del-plugin">Fase 2: Configuración Inicial del Plugin</a></li>
+  <li><a href="#fase-3-generación-y-compilación-de-recursos" id="toc-fase-3-generación-y-compilación-de-recursos" class="nav-link" data-scroll-target="#fase-3-generación-y-compilación-de-recursos">Fase 3: Generación y Compilación de Recursos</a></li>
+  <li><a href="#fase-4-integración-con-qgis-enlace-simbólico" id="toc-fase-4-integración-con-qgis-enlace-simbólico" class="nav-link" data-scroll-target="#fase-4-integración-con-qgis-enlace-simbólico">Fase 4: Integración con QGIS (Enlace Simbólico)</a></li>
+  <li><a href="#fase-5-anatomía-del-plugin-y-diseño-de-interfaz" id="toc-fase-5-anatomía-del-plugin-y-diseño-de-interfaz" class="nav-link" data-scroll-target="#fase-5-anatomía-del-plugin-y-diseño-de-interfaz">Fase 5: Anatomía del Plugin y Diseño de Interfaz</a></li>
+  <li><a href="#fase-6-configuración-del-repositorio-y-licencia" id="toc-fase-6-configuración-del-repositorio-y-licencia" class="nav-link" data-scroll-target="#fase-6-configuración-del-repositorio-y-licencia">Fase 6: Configuración del Repositorio y Licencia</a></li>
+  <li><a href="#fase-7-cuenta-osgeo-y-carga-del-plugin" id="toc-fase-7-cuenta-osgeo-y-carga-del-plugin" class="nav-link" data-scroll-target="#fase-7-cuenta-osgeo-y-carga-del-plugin">Fase 7: Cuenta OSGeo y Carga del Plugin</a></li>
+  <li><a href="#fase-8-revisiones-de-seguridad-calidad-y-aprobación" id="toc-fase-8-revisiones-de-seguridad-calidad-y-aprobación" class="nav-link" data-scroll-target="#fase-8-revisiones-de-seguridad-calidad-y-aprobación">Fase 8: Revisiones de Seguridad, Calidad y Aprobación</a></li>
   </ul></li>
   <li><a href="#resultados-y-discusión" id="toc-resultados-y-discusión" class="nav-link" data-scroll-target="#resultados-y-discusión">Resultados y Discusión</a>
   <ul class="collapse">
-  <li><a href="#análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal" id="toc-análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal" class="nav-link" data-scroll-target="#análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal">Análisis Comparativo de la Susceptibilidad al Vuelco Lateral y Longitudinal</a></li>
+  <li><a href="#resultados-y-discusión-desempeño-depuración-y-publicación-del-complemento" id="toc-resultados-y-discusión-desempeño-depuración-y-publicación-del-complemento" class="nav-link" data-scroll-target="#resultados-y-discusión-desempeño-depuración-y-publicación-del-complemento">Resultados y Discusión: Desempeño, Depuración y Publicación del Complemento</a></li>
   </ul></li>
   <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">Conclusiones</a></li>
   <li><a href="#bibliografía" id="toc-bibliografía" class="nav-link" data-scroll-target="#bibliografía">Bibliografía</a></li>
@@ -170,7 +155,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 25, 2026</p>
+      <p class="date">June 5, 2026</p>
     </div>
   </div>
   
@@ -184,7 +169,7 @@ window.Quarto = {
 
 <section id="introducción" class="level1">
 <h1>Introducción</h1>
-<p>En la agricultura moderna, la seguridad operacional frente al uso de maquinaria pesada, particularmente tractores, ha sido un aspecto con limitadas medidas de mitigación preventiva. Frecuentemente, estas máquinas operan bajo condiciones topográficas adversas y terrenos accidentados, lo que explica que un porcentaje significativo de los accidentes laborales en el sector se deban al volcamiento. Aunque la implementación de cabinas de seguridad ofrece protección pasiva contra el clima o previene, en raras ocasiones, que el vehículo ruede cuesta abajo sin control, no evitan la ocurrencia del incidente inicial. Por consiguiente, resulta imperativo mitigar este riesgo de manera proactiva a través de la integración de información geográfica, permitiendo así la delineación de rutas seguras o de bajo riesgo, tanto para operadores humanos como para la programación de trayectorias en tractores de conducción autónoma.</p>
+<p>En la agricultura moderna, la seguridad operacional frente al uso de maquinaria pesada, particularmente tractores, ha sido un aspecto con limitadas medidas de mitigación preventiva. Frecuentemente, estas máquinas operan bajo condiciones topográficas adversas y terrenos accidentados, lo que explica que un porcentaje significativo de los accidentes laborales en el sector se deban al volcamiento. De hecho, entidades de referencia internacional como los Centros para el Control y la Prevención de Enfermedades (CDC) de los Estados Unidos, a través del Instituto Nacional de Seguridad y Salud Ocupacional (NIOSH), reportan sistemáticamente que el vuelco de tractores constituye la causa número uno de fatalidades ocupacionales en la industria agrícola. Aunque la implementación de cabinas de seguridad y Estructuras de Protección contra Vuelcos (ROPS) ofrece una protección pasiva vital que previene el aplastamiento del operador una vez ocurrido el evento, estas tecnologías son reactivas y no evitan la ocurrencia del incidente inicial. Por consiguiente, resulta imperativo mitigar este riesgo de manera proactiva a través de la integración de información geográfica, permitiendo así la delineación de rutas seguras o de bajo riesgo, tanto para operadores humanos como para la programación de trayectorias en tractores de conducción autónoma.</p>
 </section>
 <section id="justificación" class="level1">
 <h1>Justificación</h1>
@@ -193,19 +178,32 @@ window.Quarto = {
 <section id="estado-del-arte-y-revisión-bibliográfica" class="level1">
 <h1>Estado del Arte y Revisión Bibliográfica</h1>
 <p>La implementación de zonificaciones de riesgo por volcamiento se fundamenta en investigaciones aplicadas de dinámica de maquinaria. Un referente principal son los estudios desarrollados por instituciones como la Universidad Libre de Bolzano, en los cuales se determina experimentalmente el Centro de Gravedad (CoG) del tractor modelo New Holland TN75V. Mediante estos ensayos, se obtiene con precisión dicho centro y se registran los distintos ángulos críticos de volcamiento. Simultáneamente, la literatura establece que la estimación teórica de la estabilidad estática puede derivarse de la relación geométrica entre las coordenadas del centro de masa, utilizando ecuaciones fundamentales.</p>
+<p>A este marco geométrico se debe sumar la complejidad del entorno operativo real, el cual presenta múltiples combinaciones entre la inclinación topográfica y la orientación de la maquinaria. Al analizar la influencia de los parámetros de diseño del vehículo sobre estas combinaciones, la literatura especializada evidencia que modificaciones estructurales que intuitivamente parecerían definitivas para la seguridad tienen un alcance limitado. Por ejemplo, se ha demostrado que la ampliación del ancho de trocha en rangos convencionales (como una variación de 1.6 a 1.8 metros) produce una alteración apenas marginal en el límite estático de estabilidad. En consecuencia, los análisis concluyen que las variables que verdaderamente gobiernan y detonan el riesgo de vuelco no son los ajustes dimensionales menores en la base de sustentación del tractor, sino la interacción directa con el terreno; es decir, la magnitud de la pendiente absoluta combinada con el ángulo de trayectoria (o vector de avance) que mantiene el operador sobre la misma.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="PlataformaVuelco.png" class="img-fluid figure-img"></p>
+<figcaption>Plataforma para pruebas de vuelco de la Universidad Libre de Bolzano. (Tomado de G Carabin 2023)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="AngulosTractor.png" class="img-fluid figure-img"></p>
+<figcaption>Distintos angulos y direccion de trayecto. (Tomado de Renius 2020)</figcaption>
+</figure>
+</div>
 </section>
 <section id="objetivos" class="level1">
 <h1>Objetivos</h1>
 <section id="objetivo-general" class="level2">
 <h2 class="anchored" data-anchor-id="objetivo-general">Objetivo General</h2>
-<p>Programar y desarrollar un complemento (plugin) en lenguaje Python para ser implementado de forma nativa dentro del Sistema de Información Geográfica QGIS.</p>
+<p>Programar y desarrollar un complemento (plugin) en lenguaje Python para la visualization de zonas de riesgo de volcamiento en tractores agrícolas.</p>
 </section>
 <section id="objetivos-específicos" class="level2">
 <h2 class="anchored" data-anchor-id="objetivos-específicos">Objetivos Específicos</h2>
 <ul>
-<li>Integrar librerías especializadas en el procesamiento y análisis de datos geoespaciales.</li>
-<li>Automatizar la ingesta de Modelos Digitales de Elevación (DEM) a partir de imágenes gratuitas que no requieran credenciales de acceso, específicamente los datos provenientes de la Misión Topográfica Radar Shuttle (SRTM).</li>
-<li>Poner el complemento a disposición de la comunidad global de usuarios de QGIS bajo un modelo de código abierto (Open Source), fomentando el paradigma de la ciencia abierta (Open Science).</li>
+<li><p>Integrar librerías especializadas en el procesamiento y análisis de datos geoespaciales, junto con conceptos de mecánica.</p></li>
+<li><p>Agilizar la ingesta de Modelos Digitales de Elevación (DEM) a partir de imágenes gratuitas, específicamente los datos provenientes de la Misión Topográfica Radar Shuttle (SRTM).</p></li>
+<li><p>Poner el complemento a disposición de la comunidad global de usuarios de QGIS bajo un modelo de código abierto (Open Source), fomentando el paradigma de la ciencia abierta (Open Science).</p></li>
 </ul>
 </section>
 </section>
@@ -215,7 +213,7 @@ window.Quarto = {
 </section>
 <section id="fuentes-de-datos" class="level1">
 <h1>Fuentes de Datos</h1>
-<p>El sistema se alimenta principalmente del uso de imágenes gratuitas de la misión topográfica SRTM, lo que hace posible acceder a los datos de elevación y generar automáticamente subproductos espaciales como curvas de nivel y modelos de sombreado (hillshade) dentro del mismo complemento. Por defecto, los parámetros cinemáticos integrados en el algoritmo corresponden al modelo de tractor analizado en el estudio italiano de referencia. Para garantizar la adaptabilidad del modelo a otros vehículos, la interfaz incluye un esquema ilustrativo del centro de gravedad y su distancia a los ejes, guiando al usuario para que pueda medir e ingresar las dimensiones físicas de cualquier tractor de interés.</p>
+<p>El sistema se alimenta principalmente de datos altimétricos provenientes de la misión topográfica SRTM (Shuttle Radar Topography Mission). Para garantizar la estabilidad multiplataforma del complemento y evitar dependencias de software de terceros, la descarga de estos modelos de elevación se realiza directamente a través de la API REST del repositorio global OpenTopography. Para facilitar el uso inmediato de la herramienta, el código integra por defecto una credencial de acceso (API Key) del desarrollador; no obstante, debido a las restricciones de cuota y límites de descarga del servidor, la interfaz incorpora un campo opcional donde el usuario puede ingresar su propia clave personal gratuita, asegurando así la operatividad ininterrumpida del sistema. A partir de esta información topográfica, el complemento genera automáticamente subproductos espaciales como curvas de nivel, mapas de pendiente absoluta y modelos de sombreado (hillshade). Por defecto, los parámetros cinemáticos integrados en el algoritmo corresponden al modelo de tractor analizado en el estudio italiano de referencia. Para garantizar la adaptabilidad del modelo a otros vehículos, la interfaz incluye un esquema ilustrativo del centro de gravedad y su distancia a los ejes, guiando al usuario para que pueda medir e ingresar las dimensiones físicas de cualquier tractor de interés.</p>
 </section>
 <section id="metodologia-y-código" class="level1">
 <h1>Metodologia y Código:</h1>
@@ -255,7 +253,7 @@ window.Quarto = {
 </ol>
 <p>Este modelo matemático es el núcleo del motor de cálculo del complemento desarrollado. El algoritmo extrae el valor del ángulo de inclinación del terreno desde el Modelo Digital de Elevación (DEM) y lo compara píxel a píxel contra el límite <span class="math inline">\(\alpha\)</span> calculado con las dimensiones del tractor, generando así la zonificación de riesgo.</p>
 <p>Utilizando un dato empírico y un datos obtenido de manera teórica para el mismo angulo, se utiliza el porcentaje de diferencia como un factor de seguridad haciendo que cada angulo encontrado sea multiplicado por 0.85. Esto, dado que la obtención teórica del mismo angulo obtenido de manera experimental sobre estima el valor del angulo.</p>
-<p>para el caso debería volcar en lateral a los <span class="math inline">\(30.44^\circ\)</span>.Sin embargo, el laboratorio dice que volcó a los <span class="math inline">\(26.25^\circ\)</span>. Esa diferencia de <span class="math inline">\(\approx 4.2^\circ\)</span>. Sin embargo se utiliza un 15% menos para evitar problemas con obstáculos o baches imperceptibles con la resolucion de las imágenes.</p>
+<p>para el caso debería volcar en lateral a los <span class="math inline">\(30.44^\circ\)</span>.Sin embargo, el laboratorio dice que volcó a los <span class="math inline">\(26.25^\circ\)</span>. Esa diferencia de <span class="math inline">\(\approx 4.2^\circ\)</span>. Sin embargo se utiliza un 15% menos para evitar problemas con obstáculos o baches imperceptibles con la resolution de las imágenes.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="dimensiones.png" class="img-fluid figure-img"></p>
@@ -267,69 +265,41 @@ window.Quarto = {
 </section>
 <section id="metodología-y-entorno-de-desarrollo" class="level1">
 <h1>Metodología y Entorno de Desarrollo</h1>
-<section id="entorno-de-programación-y-prototipado-inicial" class="level2">
-<h2 class="anchored" data-anchor-id="entorno-de-programación-y-prototipado-inicial">Entorno de Programación y Prototipado Inicial</h2>
-<p>El desarrollo del algoritmo se ejecutó bajo una estrategia de dos fases consecutivas: prototipado de bajo acoplamiento y migración a entorno de producción de escritorio.</p>
-<p>En la primera fase, se empleó la plataforma basada en la nube <strong>Google Colab</strong> como entorno de desarrollo preliminar. Esta herramienta facilitó la exploración y validación rápida de la lógica matemática del modelo, permitiendo la manipulación de arreglos matriciales de datos de elevación. A partir de la obtención de un script estable en Google Colab, se procedió a utilizar scripts dentro de QGIs para ver como se comportaba el script sin el uso de ninguna interfaz gráfica. Mas tarde se implementaría la interfaz de usuario en QGIS. La version de QGIS a utilizar fue Solothurn 3.44 en un Sistema Operativo Linux Ubuntu 22.04. Considerando ambas opciones como las mas estables.</p>
+<section id="metodología-de-desarrollo-y-entornos-de-validación" class="level2">
+<h2 class="anchored" data-anchor-id="metodología-de-desarrollo-y-entornos-de-validación">Metodología de Desarrollo y Entornos de Validación</h2>
+<p>El desarrollo del algoritmo se ejecutó bajo una estrategia estructurada en dos fases consecutivas: prototipado de bajo acoplamiento y migración a un entorno de producción de escritorio con un estricto enfoque multiplataforma.</p>
+<p>En la primera fase, se empleó la plataforma basada en la nube Google Colab como entorno de desarrollo preliminar. Esta herramienta facilitó la exploración, depuración y validación rápida de la lógica matemática del modelo, permitiendo la manipulación eficiente de arreglos matriciales para los datos de elevación. Una vez consolidada la estabilidad del script matemático en la nube, se procedió a realizar pruebas de ejecución desacopladas (en modo headless) directamente dentro de la consola de Python de QGIS. Esta etapa intermedia permitió evaluar de forma pura el comportamiento de las funciones de geoprocesamiento y la interacción con los algoritmos de la caja de herramientas, de manera previa e independiente al diseño de la interfaz gráfica de usuario.</p>
+<p>La segunda fase consistió en la integración formal del código dentro del ecosistema de complementos de QGIS mediante la construcción dinámica de la interfaz basada en PyQt. Aunque los ensayos iniciales de compatibilidad se llevaron a cabo en el sistema operativo Linux Ubuntu 22.04, la fase crítica de consolidación, optimización y pruebas de estrés se extendió sistemáticamente hacia el sistema operativo Windows 10.</p>
+<p>Esta validación multiplataforma se ejecutó de manera específica sobre el entorno de QGIS 3.4 “Bratislava”. La inclusión de este entorno de producción masivo fue fundamental para identificar y resolver asimetrías operativas entre sistemas operativos, particularmente en lo respectivo a la gestión de permisos de escritura, la declaración de rutas absolutas y el comportamiento de las solicitudes de red para la descarga de datos topográficos. Como resultado, la transición desde un prototipo en la nube hacia una herramienta integrada en Windows 10 y QGIS 3.4 garantizó la resiliencia, portabilidad y estabilidad del complemento en los entornos de escritorio más extendidos entre los usuarios finales.</p>
 </section>
-<section id="arquitectura-del-complemento-en-qgis" class="level2">
-<h2 class="anchored" data-anchor-id="arquitectura-del-complemento-en-qgis">Arquitectura del Complemento en QGIS:</h2>
-<p>El conjunto total de las librerías utilizadas en el script de prueba son las siguientes:</p>
-<div id="53edd929" class="cell" data-execution_count="1">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> elevation</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.PyQt.QtWidgets <span class="im">import</span> (QDialog, QVBoxLayout, QFormLayout, </span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                                 QLineEdit, QPushButton, QMessageBox, QLabel)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.PyQt.QtGui <span class="im">import</span> QColor, QPixmap</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.PyQt.QtCore <span class="im">import</span> Qt</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.gui <span class="im">import</span> QgsMapToolExtent</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.core <span class="im">import</span> QgsProject, QgsRasterLayer, QgsVectorLayer, QgsPalettedRasterRenderer</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> qgis.utils <span class="im">import</span> iface</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> processing </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>Cuando se ha obtenido una interfaz gráfica a partir de código dentro de QGIS es cuando se decide crear un plugin. Este plugin para empezar se utilizó otro plugin el cual fue pensado para crear plugins rápidamente. El nombre de esta herramienta es plugin builder 3. Con este se crearon distintos archivos clave para la creación del plugin de riesgo de vuelco de tractores. Al ejecutarlo se piden distintos tipos de información como los links de Github o de cualquier otra pagina que aloja el repositorio remoto.</p>
+<section id="estructura-y-lógica-de-inicialización-del-complemento" class="level2">
+<h2 class="anchored" data-anchor-id="estructura-y-lógica-de-inicialización-del-complemento">Estructura y Lógica de Inicialización del Complemento</h2>
+<p>La arquitectura del complemento centraliza toda la operabilidad dentro de una única clase maestra denominada <code>TractorRiskDialog</code>, la cual hereda directamente de la clase base <code>QDialog</code>. Esta relación de herencia algorítmica es fundamental, ya que <code>QDialog</code> pertenece a la librería PyQt (el marco de trabajo de interfaces gráficas empleado nativamente por QGIS) y provee la estructura predefinida para construir ventanas de diálogo independientes. Al adoptar esta herencia, el complemento adquiere de forma automática los comportamientos y propiedades de una ventana flotante —tales como la gestión de diseños espaciales (layouts), el control de visibilidad, el redimensionamiento y el manejo de eventos de cierre— integrándose de manera transparente con la interfaz principal del Sistema de Información Geográfica. Durante la instanciación de esta clase, el método constructor se encarga de preparar el entorno de memoria, definir las rutas del sistema y establecer los enlaces lógicos (eventos) antes de que el usuario interactúe con la herramienta. Esta configuración inicial se divide en las siguientes secciones funcionales:</p>
+<section id="creación-de-un-directorio-temporal-seguro-create-a-safe-temporary-directory" class="level3">
+<h3 class="anchored" data-anchor-id="creación-de-un-directorio-temporal-seguro-create-a-safe-temporary-directory">Creación de un directorio temporal seguro (Create a safe temporary directory)</h3>
+<p>Para el correcto funcionamiento de los algoritmos de geoprocesamiento (GDAL), el sistema necesita escribir y leer constantemente archivos físicos (modelos de elevación, sombras, matrices de reclasificación). Se implementó una lógica de asignación de rutas relativas al directorio raíz del usuario (<code>os.path.expanduser('~')</code>). Esta decisión arquitectónica garantiza que el complemento tenga siempre los permisos de escritura necesarios sin importar el sistema operativo (Windows, macOS o Linux) y evita colapsos por restricciones de administrador al crear la carpeta de salida <code>Tractor_Risk_Output</code>.</p>
+</section>
+<section id="definición-de-parámetros-del-vehículo-tractor-inputs" class="level3">
+<h3 class="anchored" data-anchor-id="definición-de-parámetros-del-vehículo-tractor-inputs">Definición de parámetros del vehículo (Tractor Inputs)</h3>
+<p>En esta sección se inicializan en la memoria temporal las variables destinadas a capturar los parámetros cinemáticos y físicos del vehículo agrícola. Estas variables almacenan valores críticos como las coordenadas del Centro de Gravedad (CoG), el ancho de trocha y la distancia entre ejes, los cuales constituyen los insumos matemáticos fundamentales para que el motor de cálculo ejecute posteriormente las ecuaciones trigonométricas de estabilidad estática.</p>
+</section>
+<section id="gestión-de-credenciales-de-acceso-api-key-input" class="level3">
+<h3 class="anchored" data-anchor-id="gestión-de-credenciales-de-acceso-api-key-input">Gestión de credenciales de acceso (API Key Input)</h3>
+<p>Dado que la adquisición del Modelo Digital de Elevación (DEM) depende de una API REST externa (OpenTopography) sujeta a cuotas de uso, se integró un módulo para la recepción de credenciales. La implementación de este campo previene el bloqueo del complemento; si el token integrado por defecto en el código agota su límite de peticiones, el sistema permite que el investigador o usuario final introduzca su propia API Key, garantizando la disponibilidad ininterrumpida de las descargas topográficas.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="pluginBuilderLinks.png" class="img-fluid figure-img"></p>
-<figcaption>Ventana para metadatos del plugin usando (Plugin Builder 3)</figcaption>
-</figure>
-</div>
-<p>Una vez completado se tienen archivos disponibles para ser modificados. Ademas de un icono temporal para verificar el funcionamiento del plugin en QGIS.</p>
-<p>Sin embargo se obvia el uso de esta herramienta y se continuó con el uso del script. Inyectando el código en los archivos correspondientes.</p>
-<p>Una vez se modifican estos archivos, se creó una cuenta en OSGeo par poder subir el plugin a la tienda de plugins de QGIS. Se debe tener en cuenta que para esto es necesario pasar por varios filtros de seguridad automáticos de la plataforma y uno por parte de un administrador.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="PluginOnSite.png" class="img-fluid figure-img"></p>
-<figcaption>Plugin en plataforma a la espera de aprobación</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="80Passed.png" class="img-fluid figure-img"></p>
-<figcaption>80% en el security check</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="100Passed.png" class="img-fluid figure-img"></p>
-<figcaption>100% en el security check, listo para ser revisado por un humano</figcaption>
+<p><img src="APILimit.png" class="img-fluid figure-img"></p>
+<figcaption>Ventana de advertencia de limite de descargas</figcaption>
 </figure>
 </div>
 </section>
-<section id="flujo-de-procesamiento-geoespacial-y-captura-de-datos" class="level2">
-<h2 class="anchored" data-anchor-id="flujo-de-procesamiento-geoespacial-y-captura-de-datos">Flujo de Procesamiento Geoespacial y Captura de Datos</h2>
-<p>El flujo metodológico implementado para la generación automatizada de la zonificación de riesgo consta de cuatro etapas secuenciales, operadas directamente desde la interfaz gráfica del plugin:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="mermaidFlow.png" class="img-fluid figure-img"></p>
-<figcaption>Flujo para el uso del plugin</figcaption>
-</figure>
-</div>
-<section id="entrada-de-parámetros-del-vehículo" class="level3">
-<h3 class="anchored" data-anchor-id="entrada-de-parámetros-del-vehículo">Entrada de Parámetros del Vehículo</h3>
-<p>La interfaz gráfica dispone de campos de entrada numéricos donde el operador ingresa los parámetros físicos del tractor: * Altura del Centro de Gravedad (<span class="math inline">\(CoG_z\)</span>). * Coordenada longitudinal del centro de masa hacia el eje trasero (<span class="math inline">\(CoG_x\)</span>). * distancia desde el centro de gravedad en y <span class="math inline">\(CoG_y\)</span> hacia el eje longitudinal. * Ancho de trocha del eje (<span class="math inline">\(t\)</span>). * Longitud del eje hasta el frente (<span class="math inline">\(L\)</span>)</p>
-<p>Para guiar al usuario en la toma de mediciones reales en campo, el diálogo incluye un esquema técnico ilustrativo basado en las configuraciones mecánicas de referencia.</p>
+<section id="definición-espacial-y-área-de-estudio-basemap-and-bounding-box-section" class="level3">
+<h3 class="anchored" data-anchor-id="definición-espacial-y-área-de-estudio-basemap-and-bounding-box-section">Definición espacial y área de estudio (Basemap and Bounding Box Section)</h3>
+<p>Para delimitar la zona de cálculo, se estructuró un bloque lógico que enlaza la interfaz con el lienzo del mapa de QGIS (Map Canvas). En lugar de exigir al usuario la digitación manual de coordenadas, se programó un sistema de captura geométrica (Bounding Box). Esta sección se encarga de habilitar la escucha de eventos espaciales, de modo que al interactuar con el mapa, el sistema extrae automáticamente las coordenadas máximas y mínimas (X, Y) requeridas para formular la petición de descarga del terreno.</p>
+</section>
+<section id="esquema-dinámico-de-referencia-tractor-image-section-dynamic-folder-path" class="level3">
+<h3 class="anchored" data-anchor-id="esquema-dinámico-de-referencia-tractor-image-section-dynamic-folder-path">Esquema dinámico de referencia (Tractor Image Section &amp; Dynamic Folder Path)</h3>
+<p>Para mitigar el riesgo de introducción de datos erróneos por parte del operador humano, se incorporó una directriz visual con las cotas del tractor. La carga de este recurso gráfico se realiza mediante un método de búsqueda dinámica de rutas (<code>os.path.dirname(__file__)</code>). El uso de la variable de sistema <code>__file__</code> asegura que el código detecte automáticamente la ubicación de instalación del complemento en el disco duro, permitiendo que la imagen se renderice de manera robusta y sin errores de ruta no encontrada (File Not Found), independientemente de la máquina donde se ejecute el software.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="ventanaPlugin.png" class="img-fluid figure-img"></p>
@@ -337,86 +307,414 @@ window.Quarto = {
 </figure>
 </div>
 </section>
-<section id="definición-dinámica-del-área-de-interés-bounding-box" class="level3">
-<h3 class="anchored" data-anchor-id="definición-dinámica-del-área-de-interés-bounding-box">1. Definición Dinámica del Área de Interés (Bounding Box)</h3>
-<p>Para optimizar el consumo de recursos computacionales y el tiempo de descarga, el complemento faculta al usuario para delimitar geométricamente su zona de trabajo. A través de la interfaz, se puede extraer un cuadro delimitador (<em>Bounding Box</em>) interactivo capturando las coordenadas extremas (longitud mínima, latitud minima, longitud max, latitud máxima) directamente de la extensión del lienzo (<em>canvas</em>) activo en QGIS. Cabe destacar, que si el usuario prefiere, puede usar el botón que carga un mapa como capa para asi tener mayor precisión al delimitar el area de interés</p>
+<section id="disparador-del-motor-de-cálculo-run-button" class="level3">
+<h3 class="anchored" data-anchor-id="disparador-del-motor-de-cálculo-run-button">Disparador del motor de cálculo (Run Button)</h3>
+<p>Finalmente, se instancia el evento disparador principal del flujo de trabajo. Más allá de ser un elemento de la interfaz, este componente actúa como el nodo de conexión final. Su función técnica es interceptar la señal de ejecución por parte del usuario y derivarla al método central <code>run_analysis()</code>, cerrando la fase de inicialización y dando inicio a la validación de datos, la descarga de internet, las operaciones matemáticas y el geoprocesamiento nativo.</p>
+</section>
+</section>
+<section id="métodos-operativos-y-lógica-de-ejecución" class="level2">
+<h2 class="anchored" data-anchor-id="métodos-operativos-y-lógica-de-ejecución">Métodos Operativos y Lógica de Ejecución</h2>
+<p>La funcionalidad del complemento se encuentra modularizada en métodos específicos dentro de la clase <code>TractorRiskDialog</code>. Esta estructura basada en programación orientada a objetos (POO) y guiada por eventos (event-driven) permite separar la interacción del usuario de los cálculos matemáticos y del geoprocesamiento profundo. A continuación, se detallan las funciones estructuradas en el código:</p>
+<section id="método-activate_map_toolself" class="level3">
+<h3 class="anchored" data-anchor-id="método-activate_map_toolself">Método <code>activate_map_tool(self)</code></h3>
+<p>Este método actúa como un interruptor de contexto espacial. Se activa al presionar el botón de selección de área y su propósito es transferir el control desde la ventana flotante del complemento hacia el lienzo del mapa de QGIS (Map Canvas). Para lograrlo, oculta temporalmente la interfaz gráfica (<code>self.hide()</code>), guarda en memoria la herramienta que el usuario estaba utilizando previamente y reemplaza el cursor por una instancia de <code>QgsMapToolExtent</code>, la cual habilita el dibujo interactivo de rectángulos sobre la cartografía base.</p>
+</section>
+<section id="método-on_bbox_drawnself-extent" class="level3">
+<h3 class="anchored" data-anchor-id="método-on_bbox_drawnself-extent">Método on_bbox_drawn(<code>self, extent</code>)</h3>
+<p>Esta función es el receptor directo (slot) del evento de dibujo iniciado por el método anterior. Su función es procesar las coordenadas espaciales capturadas.</p>
+<ul>
+<li><p><strong>Argumento <code>extent</code>:</strong> Representa el objeto geométrico en crudo (el rectángulo con sus cuatro vértices) que el usuario acaba de dibujar. Es alimentado automáticamente por el motor de QGIS en el instante exacto en que el usuario suelta el clic del ratón al terminar de delinear el área.</p></li>
+<li><p><strong>Procesamiento interno:</strong> Dado que los usuarios pueden estar trabajando en diversos Sistemas de Referencia de Coordenadas (CRS, como proyecciones UTM en metros), este método intercepta el <code>extent</code> y verifica si coincide con el estándar WGS84 (EPSG:4326). De ser necesario, aplica una reproyección al vuelo mediante <code>QgsCoordinateTransform</code>. Finalmente, guarda las coordenadas transformadas en grados decimales, formatea los números para mostrarlos en la interfaz y restaura la ventana del complemento y el cursor original.</p></li>
+</ul>
+</section>
+<section id="método-load_satellite_mapself" class="level3">
+<h3 class="anchored" data-anchor-id="método-load_satellite_mapself">Método <code>load_satellite_map(self)</code></h3>
+<p>Se trata de una función auxiliar diseñada para proveer contexto geográfico al usuario antes de la selección del área de estudio. Al ejecutarse, estructura una conexión web (URL) hacia los servidores de mapas de mosaicos XYZ de Esri (World Imagery). El método crea una capa ráster virtual (<code>QgsRasterLayer</code>) en memoria y evalúa su validez de conexión. Si la respuesta del servidor es positiva, inyecta la imagen satelital directamente en el panel de capas del proyecto activo, emitiendo una notificación visual de éxito.</p>
+</section>
+<section id="método-apply_risk_styleself-layer_path-layer_name-q1-q2-q3" class="level3">
+<h3 class="anchored" data-anchor-id="método-apply_risk_styleself-layer_path-layer_name-q1-q2-q3">Método <code>apply_risk_style(self, layer_path, layer_name, q1, q2, q3)</code></h3>
+<p>Este es el motor de renderizado y simbología cartográfica. Su función es tomar los mapas crudos resultantes del procesamiento y aplicarles una semántica visual comprensible (paleta de semáforo).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="bboxResult.png" class="img-fluid figure-img"></p>
 <figcaption>Selección del bounding box y su resultado luego de la ejecución del código con el modelo matemático</figcaption>
 </figure>
 </div>
-<div id="2aee83a1" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a> <span class="co"># Bounding Box</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.in_bbox <span class="op">=</span> QLineEdit(<span class="st">""</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.in_bbox.setPlaceholderText(<span class="st">"Click below to capture the area..."</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.btn_draw_bbox <span class="op">=</span> QPushButton(<span class="st">"2. Select Area (BBox) on Map"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.btn_draw_bbox.clicked.<span class="ex">connect</span>(<span class="va">self</span>.activate_map_tool)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        form_layout.addRow(<span class="va">self</span>.btn_draw_bbox, <span class="va">self</span>.in_bbox)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        layout.addLayout(form_layout)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-<section id="ingesta-automatizada-del-modelo-digital-de-elevación-dem" class="level3">
-<h3 class="anchored" data-anchor-id="ingesta-automatizada-del-modelo-digital-de-elevación-dem">Ingesta Automatizada del Modelo Digital de Elevación (DEM)</h3>
-<p>Se realiza una petición automatizada a los servidores globales para realizar la descarga del Modelo Digital de Elevación proveniente de la Misión Topográfica Radar Shuttle (<strong>SRTM</strong>), con una resolución espacial de 30 metros. Esta descarga no requiere de credenciales ni tokens de acceso por parte del usuario, garantizando la viabilidad y reproducibilidad del análisis en cualquier región geográfica del planeta de manera inmediata.</p>
-</section>
-<section id="ejecución-del-motor-de-cálculo-y-reclasificación-raster" class="level3">
-<h3 class="anchored" data-anchor-id="ejecución-del-motor-de-cálculo-y-reclasificación-raster">Ejecución del Motor de Cálculo y Reclasificación Raster</h3>
-<p>Al activar el procesamiento, el algoritmo evalúa la matriz del DEM y ejecuta de manera secuencial los siguientes subprocesos numéricos: * <strong>Cálculo de Pendientes:</strong> Se genera una capa intermedia ráster que representa la inclinación del terreno expresada en grados sexagesimales. * <strong>Evaluación Umbral:</strong> Se calcula el ángulo crítico de vuelco (<span class="math inline">\(\alpha\)</span>) utilizando la formulación trigonométrica estática. Posteriormente, se aplica un análisis condicional píxel a píxel que compara la inclinación real del terreno contra el límite permisible del vehículo. * <strong>Zonificación de Riesgo:</strong> El ráster resultante se reclasifica categóricamente en tres niveles de susceptibilidad operacional, codificados mediante una rampa de color estandarizada para una rápida interpretación visual en campo:</p>
 <ul>
-<li><p><strong>Zona sin color (Segura):</strong> Pendientes significativamente inferiores a un tercio del ángulo crítico de vuelco lateral o longitudinal.</p></li>
-<li><p><strong>Zona Naranja (Precaución):</strong> Pendientes que se aproximan a los límites de estabilidad estática y donde las maniobras dinámicas requieren reducción de velocidad (de un tercio del angulo a dos tercios del angulo critico de vuelco).</p></li>
-<li><p><strong>Zona Roja (Alto Riesgo):</strong> Pendientes que se encuentran entre el angulo critico y dos tercios del angulo critico.</p></li>
-<li><p><strong>Zona Roja Obscura (Vuelco inminente)</strong> Pendientes mayores o iguales al angulo de critico de vuelco</p></li>
+<li><p><strong>Argumentos layer_path y layer_name:</strong> Son cadenas de texto que indican la ruta física del archivo generado en el disco duro y el nombre con el que aparecerá en el panel de QGIS, respectivamente.</p></li>
+<li><p><strong>Argumentos q1, q2, q3:</strong> Son valores numéricos de punto flotante que representan los tres tercios exactos del límite de vuelco calculado para el tractor en un eje específico.</p></li>
+<li><p><strong>Alimentación:</strong> Estos cinco argumentos son suministrados cíclicamente por el método principal (run_analysis) justo después de que este termina de procesar cada mapa de riesgo (lateral, frontal o trasero).</p></li>
+<li><p><strong>Procesamiento interno:</strong> El método instancia un QgsPalettedRasterRenderer e inyecta una matriz de colores RGBA con transparencia. Clasifica los píxeles utilizando los umbrales recibidos: desde transparente para la zona segura (menor a q1), naranja y rojo para las precauciones, hasta rojo oscuro para la zona de vuelco inminente (mayor a q3).</p></li>
 </ul>
-<div id="f0a1efed" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mathematics</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>safety_factor <span class="op">=</span> <span class="fl">0.85</span> </span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>A_lateral <span class="op">=</span> math.degrees(math.atan(((t_front <span class="op">/</span> <span class="fl">2.0</span>) <span class="op">-</span> <span class="bu">abs</span>(y_cog)) <span class="op">/</span> z_cog)) <span class="op">*</span> safety_factor</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>A_rear <span class="op">=</span> math.degrees(math.atan(x_cog <span class="op">/</span> z_cog)) <span class="op">*</span> safety_factor</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>A_front <span class="op">=</span> math.degrees(math.atan((L <span class="op">-</span> x_cog) <span class="op">/</span> z_cog)) <span class="op">*</span> safety_factor</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            </span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>limits <span class="op">=</span> {</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Lateral'</span>: (A_lateral<span class="op">/</span><span class="fl">3.0</span>, <span class="fl">2.0</span><span class="op">*</span>A_lateral<span class="op">/</span><span class="fl">3.0</span>, A_lateral),</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Rear'</span>: (A_rear<span class="op">/</span><span class="fl">3.0</span>, <span class="fl">2.0</span><span class="op">*</span>A_rear<span class="op">/</span><span class="fl">3.0</span>, A_rear),</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Front'</span>: (A_front<span class="op">/</span><span class="fl">3.0</span>, <span class="fl">2.0</span><span class="op">*</span>A_front<span class="op">/</span><span class="fl">3.0</span>, A_front)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
 </section>
-<section id="generación-de-subproductos-topográficos-de-soporte" class="level3">
-<h3 class="anchored" data-anchor-id="generación-de-subproductos-topográficos-de-soporte">Generación de Subproductos Topográficos de Soporte</h3>
-<p>Con el fin de proveer un contexto geográfico más intuitivo al operador o al planificador de trayectorias autónomas, el motor del complemento automatiza la creación de capas vectoriales y ráster complementarias dentro de la misma rutina de cálculo: * <strong>Modelo de Sombreado (Hillshade):</strong> Facilita la visualización tridimensional del relieve y la percepción de las microtopografías del terreno. * <strong>Curvas de Nivel (Contornos):</strong> Isolíneas de elevación que permiten correlacionar los gradientes de riesgo con cotas altimétricas específicas.</p>
+<section id="método-run_analysisself" class="level3">
+<h3 class="anchored" data-anchor-id="método-run_analysisself">Método <code>run_analysis(self)</code></h3>
+<p>Constituye el núcleo algorítmico y geoprocesador del complemento. Se activa con el botón de ejecución final y orquesta todo el flujo de trabajo bajo un esquema de control de errores (try-except). Su secuencia operativa se desarrolla en las siguientes fases:</p>
+<ul>
+<li><p><strong>Validación y Lectura:</strong> Confirma que el área espacial haya sido seleccionada y extrae los parámetros mecánicos del tractor ingresados en la interfaz, convirtiéndolos a valores numéricos.</p></li>
+<li><p><strong>Cálculo Cinemático:</strong> Ejecuta el modelo trigonométrico de estabilidad estática. Emplea la función arco tangente (<code>math.atan</code>) considerando el centro de gravedad, la distancia a los ejes y el ancho de la trocha, aplicando adicionalmente un factor de seguridad del 85% para castigar las irregularidades del terreno real.</p></li>
+<li><p><strong>Adquisición de Datos:</strong> Configura la petición HTTP hacia la API de OpenTopography, inyectando las coordenadas y gestionando dinámicamente las credenciales (API Key). Descarga de forma segura el Modelo Digital de Elevación (DEM), interceptando explícitamente códigos de error (HTTPError 401, 403, 429) para alertar al usuario en caso de agotar la cuota de descargas.</p></li>
+<li><p><strong>Geoprocesamiento Secuencial (GDAL):</strong> Empleando el entorno <code>processing.run</code> de QGIS, ejecuta de manera desatendida rutinas nativas en C++ para derivar modelos de sombras (hillshade), curvas de nivel y el mapa continuo de pendientes en grados absolutos.</p></li>
+</ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="hillshade.png" class="img-fluid figure-img"></p>
 <figcaption>Capas extra en caso de que el usuario quiera corroborar algunos datos</figcaption>
 </figure>
 </div>
+<ul>
+<li><strong>Discretización (Reclasificación):</strong> A través de un bucle iterativo, evalúa el mapa de pendientes contra los límites mecánicos del vehículo generados en el paso 2, creando mapas de riesgo independientes (lateral, frontal, trasero) y pasándolos finalmente al método de estilizado (<code>apply_risk_style</code>) para su visualización definitiva.</li>
+</ul>
 <p>El código completo se puede encontrar en: <a href="https://github.com/jeibogo/tractor_risk.git">https://github.com/jeibogo/tractor_risk.git</a></p>
 </section>
 </section>
 </section>
+<section id="proceso-de-desarrollo-y-publicación-de-plugins-en-qgis" class="level1">
+<h1>Proceso de Desarrollo y Publicación de Plugins en QGIS</h1>
+<p>El estándar en la industria para el desarrollo de nuevas herramientas en QGIS es utilizar un complemento generador denominado “Plugin Builder”. A continuación, se detalla el procedimiento completo desde su instalación hasta la publicación oficial.</p>
+<section id="fase-1-instalación-de-plugin-builder" class="level2">
+<h2 class="anchored" data-anchor-id="fase-1-instalación-de-plugin-builder">Fase 1: Instalación de Plugin Builder</h2>
+<p>Para comenzar, es necesario instalar el constructor de plugins: * Dirigirse a la pestaña superior de QGIS: <strong>Complementos &gt; Administrar e instalar complementos</strong>. * Asegurarse de estar en la pestaña “Todos”, buscar “Plugin Builder 3” e instalarlo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/0_Instalar_plugin_Builder.png" class="img-fluid figure-img"></p>
+<figcaption>Instalar Plugin Builder</figcaption>
+</figure>
+</div>
+</section>
+<section id="fase-2-configuración-inicial-del-plugin" class="level2">
+<h2 class="anchored" data-anchor-id="fase-2-configuración-inicial-del-plugin">Fase 2: Configuración Inicial del Plugin</h2>
+<p>Una vez instalado, se selecciona el ícono de Plugin Builder en la barra de herramientas (representado por un mazo y una llave inglesa) para abrir el formulario de configuración.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/1_formulario_datos_autor_plugin_builder.png" class="img-fluid figure-img"></p>
+<figcaption>Formulario de datos del autor</figcaption>
+</figure>
+</div>
+<p>Se deben diligenciar las casillas con la siguiente información:</p>
+<ul>
+<li><p><strong>Class name:</strong> Nombre interno de la clase en Python, sin espacios (ej. <code>PluginEjemplo</code>).</p></li>
+<li><p><strong>Plugin name:</strong> Nombre público que visualizarán los usuarios (ej. <code>plugin ejemplo</code>).</p></li>
+<li><p><strong>Description:</strong> Breve explicación de la herramienta.</p></li>
+<li><p><strong>Module name:</strong> Nombre de la carpeta y primera parte del nombre del archivo principal *Dialog.py, en minúsculas y con guiones bajos (ej. <code>nombre_para_el_archivo_python</code>).</p></li>
+<li><p><strong>Author / Email:</strong> Nombre del desarrollador y correo electrónico.</p></li>
+</ul>
+<p>Respecto al correo, este será público en el archivo de metadatos y en el repositorio mundial. Se utiliza para soporte técnico y reporte de fallos (bugs). Se recomienda crear un correo exclusivo de desarrollador para mantener el profesionalismo y organizar los proyectos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/2_descripcion_plugin.png" class="img-fluid figure-img"></p>
+<figcaption>Descripción del plugin</figcaption>
+</figure>
+</div>
+<p>En las siguientes pantallas, se define el texto descriptivo breve (“About”) y se selecciona la plantilla: * <strong>Template:</strong> Elegir “Tool button with dialog” para que la herramienta se ejecute en una ventana emergente.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/3_tipo_de_plugin.png" class="img-fluid figure-img"></p>
+<figcaption>Tipo de plugin</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Menu:</strong> Clasificar el plugin (ej. “Raster” o “Plugins”).</li>
+<li><strong>Files:</strong> Dejar las opciones por defecto marcadas.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/4_seleccionar_archivos_a_crear.png" class="img-fluid figure-img"></p>
+<figcaption>Archivos a crear</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Publicación:</strong> Se solicitan enlaces para el repositorio de código y el rastreador de errores (“Bug tracker”). Es posible utilizar enlaces temporales hacia plataformas como GitHub si aún no se tiene el ecosistema completo.</li>
+<li><strong>Tags:</strong> Palabras clave separadas por comas para facilitar la búsqueda en QGIS.</li>
+<li><strong>Experimental:</strong> Es fundamental marcar la casilla “Flag the plugin as experimental”. Las primeras versiones de software deben lanzarse en fase Beta para advertir a los usuarios que la herramienta está en pruebas.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/5_plugin_repositorio_y_tags.png" class="img-fluid figure-img"></p>
+<figcaption>Repositorio y tags</figcaption>
+</figure>
+</div>
+<p>Finalmente, se selecciona un directorio temporal para guardar la estructura autogenerada.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/6_seleccion_carpeta_plugin.png" class="img-fluid figure-img"></p>
+<figcaption>Selección de carpeta</figcaption>
+</figure>
+</div>
+</section>
+<section id="fase-3-generación-y-compilación-de-recursos" class="level2">
+<h2 class="anchored" data-anchor-id="fase-3-generación-y-compilación-de-recursos">Fase 3: Generación y Compilación de Recursos</h2>
+<p>Al finalizar el asistente, QGIS mostrará una advertencia indicando que el compilador de recursos <code>pyrcc5</code> no fue encontrado. Esto ocurre porque el programa genera un archivo <code>resources.qrc</code> con la información de los íconos, pero Python requiere su traducción a un archivo <code>resources.py</code>.</p>
+<p>Para compilar manualmente en entornos Linux, se ejecutan los siguientes comandos en la terminal:</p>
+<pre><code>sudo apt update
+sudo apt install pyqt5-dev-tools</code></pre>
+<p>Posteriormente, se debe navegar hacia la carpeta generada:</p>
+<pre><code>cd /ruta/hacia/el/plugin/tractor_risk</code></pre>
+<p>Y ejecutar el comando de compilación:</p>
+<pre><code>pyrcc5 -o resources.py resources.qrc</code></pre>
+<p>La aparición del nuevo archivo <code>resources.py</code> confirma el éxito de la operación.</p>
+</section>
+<section id="fase-4-integración-con-qgis-enlace-simbólico" class="level2">
+<h2 class="anchored" data-anchor-id="fase-4-integración-con-qgis-enlace-simbólico">Fase 4: Integración con QGIS (Enlace Simbólico)</h2>
+<p>Para evitar copiar y pegar la carpeta del plugin manualmente cada vez que se modifique el código, se recomienda crear un “Enlace Simbólico” (symlink) en Linux. Esto permite a QGIS leer en tiempo real los cambios realizados en el directorio de desarrollo.</p>
+<p>El comando a ejecutar sigue esta estructura, apuntando a la ruta donde QGIS almacena los plugins:</p>
+<pre><code>ln -s /ruta/absoluta/al/plugin /home/usuario/.local/share/QGIS/QGIS3/profiles/default/python/plugins/nombre_plugin</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/7_carpeta_creada_enlace_simbolico.png" class="img-fluid figure-img"></p>
+<figcaption>Carpeta creada y enlace simbólico</figcaption>
+</figure>
+</div>
+<p>Luego de esto, se reinicia QGIS, se busca el plugin en el administrador y se activa.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/8_verificacion_plugin_en_gestor_plugins.png" class="img-fluid figure-img"></p>
+<figcaption>Verificación en el gestor</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/9_verificacion_boton_plugin_barra.png" class="img-fluid figure-img"></p>
+<figcaption>Verificación de botón en barra</figcaption>
+</figure>
+</div>
+</section>
+<section id="fase-5-anatomía-del-plugin-y-diseño-de-interfaz" class="level2">
+<h2 class="anchored" data-anchor-id="fase-5-anatomía-del-plugin-y-diseño-de-interfaz">Fase 5: Anatomía del Plugin y Diseño de Interfaz</h2>
+<p>La carpeta generada contiene archivos esenciales para el funcionamiento:</p>
+<ul>
+<li><p><code>metadata.txt</code>: Contiene la información de identidad, tags y versiones de QGIS compatibles.</p></li>
+<li><p><code>__init__.py</code>: Indica a QGIS que el directorio es un complemento válido.</p></li>
+<li><p><code>nombre_plugin.py</code>: Inicializa la herramienta y conecta el botón de QGIS con el código.</p></li>
+<li><p><code>nombre_plugin_dialog.py</code>: Controla la lógica y eventos de la ventana.</p></li>
+<li><p><code>nombre_plugin_dialog_base.ui</code>: Archivo visual que define la ubicación de los elementos gráficos.</p></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/10_ventana_simple_autogenerada.png" class="img-fluid figure-img"></p>
+<figcaption>Ventana simple autogenerada</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/11_comparacion_archivos_basura_ini_luego_borrados.png" class="img-fluid figure-img"></p>
+<figcaption>Comparación de archivos</figcaption>
+</figure>
+</div>
+<p>En el desarrollo profesional, la interfaz de usuario se diseña visualmente mediante un software incluido en QGIS llamado Qt Designer, abriendo el archivo <code>.ui</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/15_archivo_ui_para_qtdesigner.png" class="img-fluid figure-img"></p>
+<figcaption>Archivo UI para QtDesigner</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/12_archivo_dialog_auto.png" class="img-fluid figure-img"></p>
+<figcaption>Archivo Dialog Auto</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/13_archivo_py_llama_a_clase_dialog.png" class="img-fluid figure-img"></p>
+<figcaption>Archivo PY llama a clase</figcaption>
+</figure>
+</div>
+<p>En caso de no utilizar Qt Designer y preferir construir la interfaz puramente con código Python, es necesario modificar los archivos autogenerados. Esto implica cambiar el nombre de la clase agregando el sufijo “Dialog”, garantizar que las importaciones concuerden, y eliminar los llamados al archivo <code>.ui</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/14_asegurarse_cambiar_nombre_clase_a_dialog_sufijo.png" class="img-fluid figure-img"></p>
+<figcaption>Cambiar nombre clase Dialog</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/16_asegurar_eliminar_llamado_a_ui.png" class="img-fluid figure-img"></p>
+<figcaption>Eliminar llamado a UI</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/17_ejemplo_codigo_clase_sin_llamado_ui.png" class="img-fluid figure-img"></p>
+<figcaption>Ejemplo código sin UI</figcaption>
+</figure>
+</div>
+</section>
+<section id="fase-6-configuración-del-repositorio-y-licencia" class="level2">
+<h2 class="anchored" data-anchor-id="fase-6-configuración-del-repositorio-y-licencia">Fase 6: Configuración del Repositorio y Licencia</h2>
+<p>Antes de empaquetar el plugin para su publicación, se debe crear un archivo <code>.gitignore</code> para omitir archivos compilados, configuraciones locales, carpetas de resultados temporales y otros elementos autogenerados que no deben subirse al repositorio. Se sugiere eliminar carpetas como <code>help/</code> y <code>scripts/</code> para evitar falsos positivos en el chequeo de seguridad.</p>
+<p>Ejemplo de <code>.gitignore</code>:</p>
+<pre><code>__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.vscode/
+.idea/
+.DS_Store
+Tractor_Risk_Output/
+*.bak
+*_copia.py
+plugin_upload.py
+pb_tool.cfg
+Makefile
+help/
+scripts/</code></pre>
+<p>Adicionalmente, se debe generar un archivo llamado <code>LICENSE</code> en la raíz del proyecto. Un modelo estándar es la GNU General Public License:</p>
+<pre><code>Tractor Rollover Risk Zoning Plugin for QGIS
+Copyright (C) 2026 [Nombre del Autor]
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.</code></pre>
+</section>
+<section id="fase-7-cuenta-osgeo-y-carga-del-plugin" class="level2">
+<h2 class="anchored" data-anchor-id="fase-7-cuenta-osgeo-y-carga-del-plugin">Fase 7: Cuenta OSGeo y Carga del Plugin</h2>
+<p>Para publicar en el repositorio de QGIS, es mandatorio crear una cuenta en OSGeo (https://id.osgeo.org/ldap/create). En este proceso se solicitan enlaces del repositorio y se utiliza una plantilla de correo para generar un “mantra” de seguridad. Los datos ingresados (como el correo) deben concordar con la información de los metadatos del plugin.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/19_OSGeo_formulario.png" class="img-fluid figure-img"></p>
+<figcaption>Formulario OSGeo</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/20_OSGeo_boton_generar_correo_plantilla.png" class="img-fluid figure-img"></p>
+<figcaption>Botón plantilla correo</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/21_OSGeo_correo_plantilla_publicar_plugin.png" class="img-fluid figure-img"></p>
+<figcaption>Correo plantilla</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/18_OSGeo_mantra.png" class="img-fluid figure-img"></p>
+<figcaption>Mantra OSGeo</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/22_correo_regreso_con_mantra.png" class="img-fluid figure-img"></p>
+<figcaption>Correo regreso con mantra</figcaption>
+</figure>
+</div>
+<p>Una vez registrada la cuenta, se accede a https://plugins.qgis.org/, se ingresa a “My plugins” y se selecciona “Upload Plugin”.</p>
+<p>Para la subida, se requiere un archivo ZIP. En lugar de comprimir la carpeta manualmente (lo que incluiría directorios pesados y basura local como <code>.git/</code>), se utiliza un comando de Git abriendo una terminal dentro de la carpeta del plugin para exportar únicamente los archivos rastreados:</p>
+<pre><code>git archive --format zip --output ../nombre_plugin.zip main</code></pre>
+<p>Este archivo que se crea por fuera de la carpeta graicas a usar los dos puntos en la ruta. Este luego se arrastra a la plataforma web para iniciar el proceso.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/23_subir_archivo_zip_comprimido.png" class="img-fluid figure-img"></p>
+<figcaption>Subir archivo ZIP</figcaption>
+</figure>
+</div>
+</section>
+<section id="fase-8-revisiones-de-seguridad-calidad-y-aprobación" class="level2">
+<h2 class="anchored" data-anchor-id="fase-8-revisiones-de-seguridad-calidad-y-aprobación">Fase 8: Revisiones de Seguridad, Calidad y Aprobación</h2>
+<p>Al subir el paquete, inicia un escaneo automático que evalúa las siguientes áreas:</p>
+<ul>
+<li><p><strong>Secrets Detection:</strong> Busca claves o contraseñas expuestas.</p></li>
+<li><p><strong>Code Quality:</strong> Evalúa las normativas de estilo (ej. evitar espacios al final de la línea, doble espacio antes de comentarios en línea, o separar adecuadamente el símbolo <code>#</code> del texto).</p></li>
+<li><p><strong>File Permissions &amp; Suspicious Files:</strong> Inspecciona archivos que intenten ejecutar código de sistema o binarios no esperados.</p></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/24_primera_revision_bloqueo_por_seguridad.png" class="img-fluid figure-img"></p>
+<figcaption>Revisión de seguridad bloqueada</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/25_veinte_pociento_chequeo_seguridad.png" class="img-fluid figure-img"></p>
+<figcaption>Score 20% seguridad</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/26_algunos_mensajes_de_problemas_encontrados.png" class="img-fluid figure-img"></p>
+<figcaption>Mensajes de problemas</figcaption>
+</figure>
+</div>
+<p>Las advertencias se mitigan corrigiendo el código o, en casos donde un falso positivo sea inevitable, agregando <code># noqa</code> al final de la línea específica para indicar a los analizadores (como flake8) que ignoren la alerta. Por cada corrección, se debe actualizar la versión en el archivo <code>metadata.txt</code> y en los archivos que hagan referencia a estas versiones, documentar los cambios en el <code>README.md</code> (Changelog) y crear un nuevo archivo <code>.zip</code> para subir mediante la opción “Add version”.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/27_subiendo_nueva_version_corregida.png" class="img-fluid figure-img"></p>
+<figcaption>Nueva versión corregida</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/28_primera_correcion_subida.png" class="img-fluid figure-img"></p>
+<figcaption>Primera corrección subida</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/29_correciones_satisfactorias.png" class="img-fluid figure-img"></p>
+<figcaption>Correcciones satisfactorias</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/30_cien_porciento_pasa_seguridad.png" class="img-fluid figure-img"></p>
+<figcaption>100% pasa seguridad</figcaption>
+</figure>
+</div>
+<p>Cuando el código alcanza un estándar de calidad suficiente, el sistema emite notificaciones por correo y el plugin pasa a revisión manual por parte de un humano, proceso que demora alrededor de 4 días.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/31_correo_preparando_revision_humana.png" class="img-fluid figure-img"></p>
+<figcaption>Preparando revisión humana</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/32_correo_de_aprobado.png" class="img-fluid figure-img"></p>
+<figcaption>Correo de aprobado</figcaption>
+</figure>
+</div>
+<p>Una vez aprobado, el complemento se hace público. No obstante, al haber sido publicado bajo la etiqueta de experimental, los usuarios finales deben ingresar a la configuración del gestor de plugins en QGIS y activar la opción de “mostrar también los complementos experimentales” para poder encontrarlo e instalarlo. Para garantizar un funcionamiento óptimo a nivel general, se recomienda probar la herramienta en sistemas operativos distintos al de desarrollo y en entornos con instalaciones mínimas de librerías.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="imagenes_proceso_plugin/33_configuracion_para_ver_plugins_experimentales.png" class="img-fluid figure-img"></p>
+<figcaption>Configuración plugins experimentales</figcaption>
+</figure>
+</div>
+</section>
+</section>
 <section id="resultados-y-discusión" class="level1">
 <h1>Resultados y Discusión</h1>
-<section id="análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal" class="level2">
-<h2 class="anchored" data-anchor-id="análisis-comparativo-de-la-susceptibilidad-al-vuelco-lateral-y-longitudinal">Análisis Comparativo de la Susceptibilidad al Vuelco Lateral y Longitudinal</h2>
-<p>Al evaluar las capas de zonificación generadas por el complemento en el área de estudio, se evidencia una asimetría crítica en el comportamiento del riesgo según el eje de análisis. Los mapas de susceptibilidad demuestran de manera consistente que el fenómeno de volcamiento lateral representa la condición más restrictiva para el tránsito seguro de la maquinaria, incrementando significativamente la extensión de las áreas de alto riesgo en comparación con el vuelco longitudinal.</p>
-<p>Debido a que el ancho de trocha es la dimensión más reducida del polígono de sustentación, el vector del peso —que actúa desde el centro de gravedad (<span class="math inline">\(CoG\)</span>)— requiere de una inclinación angular mucho menor para intersectar y superar el límite de apoyo lateral.</p>
-<p>Es importante destacar que, desde la perspectiva de la mitigación del riesgo en campo, el ancho de trocha es un parámetro variable en muchos modelos de tractores mediante ajustes mecánicos. La ampliación de esta distancia transversal altera favorablemente las coordenadas relativas del centro de masa, aumentando el valor del ángulo límite <span class="math inline">\(\alpha\)</span> y reduciendo de forma directa la extensión de las zonas de alto riesgo.</p>
+<section id="resultados-y-discusión-desempeño-depuración-y-publicación-del-complemento" class="level2">
+<h2 class="anchored" data-anchor-id="resultados-y-discusión-desempeño-depuración-y-publicación-del-complemento">Resultados y Discusión: Desempeño, Depuración y Publicación del Complemento</h2>
+<p>El complemento desarrollado demostró un comportamiento matemático preciso y congruente con los modelos teóricos de estabilidad estática proyectados. El motor de cálculo logró generar de manera satisfactoria las zonificaciones de riesgo y las representaciones espaciales requeridas para advertir sobre el límite de vuelco. Adicionalmente, el sistema probó su eficacia al procesar y disponibilizar capas topográficas complementarias tales como curvas de nivel, modelos de sombreado (hillshade) y mapas continuos de pendiente</p>
+<p>Durante las fases iniciales de desarrollo, el complemento presentó un rendimiento aparentemente estable; sin embargo, este comportamiento estuvo sesgado por la presencia de múltiples librerías de Python preinstaladas en el entorno de programación local. Al someter la herramienta a pruebas de estrés en un entorno de instalación limpia —es decir, computadoras sin dependencias de desarrollo previas para simular la experiencia de un usuario final— se evidenciaron excepciones críticas de ejecución.</p>
+<p>Uno de los conflictos técnicos más notables estuvo relacionado con el manejo de coordenadas y el método de obtención de los Modelos Digitales de Elevación (DEM). Inicialmente, la arquitectura integraba la librería externa <code>elevation</code>, la cual operaba de manera óptima en distribuciones de Linux, pero presentaba severas incompatibilidades en Windows debido a su dependencia subyacente de herramientas y comandos nativos de sistemas Unix. Para garantizar la interoperabilidad multiplataforma y evitar la creación de ramas de código bifurcadas según el sistema operativo, se determinó prescindir de dependencias de terceros. En su lugar, se implementó una solución nativa basada en <code>urllib</code> (una librería estándar incorporada en Python), logrando estandarizar las peticiones de descarga para ambos ecosistemas sin exigir configuraciones adicionales al usuario.</p>
+<p>Adicionalmente, se detectaron ineficiencias estructurales heredadas de la plantilla autogenerada por Plugin Builder 3. Dado que la arquitectura final del proyecto estipuló la programación de la interfaz gráfica directamente desde el código fuente de Python (dentro de la clase principal <code>*Dialog</code>) en lugar de utilizar constructores visuales externos como Qt Designer, diversos archivos de diseño (particularmente aquellos con extensión <code>.ui</code>) resultaron obsoletos. Se procedió a realizar una refactorización profunda para eliminar estos archivos redundantes y suprimir cualquier llamado nulo desde el código principal, optimizando así la limpieza y el peso del paquete final.</p>
+<p>Finalmente, la fase de despliegue y lanzamiento en el repositorio oficial de complementos de QGIS (OSGeo) implicó la superación de estrictas auditorías automáticas de calidad y seguridad. Durante este proceso, el validador estático interceptó vulnerabilidades potenciales de red, haciendo mandatorio el uso estricto del protocolo seguro HTTPS para cualquier solicitud de descarga del mapa topográfico. Un desafío logístico durante esta validación fue la restricción del motor de escaneo de la plataforma, el cual trunca los reportes de retroalimentación a un máximo de 20 advertencias por intento. Esta limitación impidió la visualización de la totalidad de las fallas en un único reporte, exigiendo la adopción de una metodología de depuración iterativa; el complemento debió ser corregido, empaquetado y recargado en múltiples ciclos hasta mitigar progresivamente todos los errores tipográficos, de estilo y de seguridad, logrando finalmente la aprobación para su publicación global.</p>
 </section>
 </section>
 <section id="conclusiones" class="level1">
 <h1>Conclusiones</h1>
-<p>En conclusion se puede decir que el plugin satisface la necesidad de un analisis veloz de el terreno con respecto a la la estabilidad de un cierto tipo de tractor o vehículo agrícola. Es bastante rapido en su ejecucion y da la posibilidad de crear un bounding box rapidamente sin necesidad de una imagen previamente descargada. Se hizo un intento de una funcionalidad en la que se obtiene un DEM descargado con anterioridad. Sin embargo, la resolución vs la rapidez con la que se pueden tomar decisiones no se puso por delante.</p>
-<p>Hay que tener en cuenta, que las imágenes descargadas son gratuitas y están disponibles para todo el mundo. Esta es una diferencia clave con la descarga de bases de datos especializadas. Las imágenes en bases de datos distintas a la de la SRTM están disponibles en mayor resolucion solo para algunos paises y muchas veces son de uso exclusivo. La creacion de nuevas funcionalidades depende de el uso y las necesidades que emergen al ejecutar el plugin en distintos entorno. Se deja abierta la puerta para quien quiera utilizar el codigo y mejorar este plugin o crear nuevos a partir de este.</p>
-<p>Ademas, se cumple con la idea de generar un codigo que pasa por filtros de seguridad y calidad (PEP 8). Esto permite que la comunidad se acerque ya que el codio se mantiene de manera organizada y libre.</p>
+<p>En conclusión, el complemento desarrollado satisface eficazmente la necesidad de ejecutar un análisis espacial ágil del terreno para evaluar la estabilidad de vehículos agrícolas. Su arquitectura computacional destaca por una ejecución eficiente, facilitando la delimitación de áreas de estudio mediante la captura interactiva de coordenadas (bounding box) en tiempo real, lo que elimina la dependencia de insumos cartográficos preprocesados por el usuario. Aunque durante la fase de diseño se contempló la funcionalidad de procesar Modelos Digitales de Elevación (DEM) descargados previamente de forma local, se priorizó la inmediatez en la toma de decisiones y la automatización del flujo de trabajo, subordinando el control manual de la resolución en favor de la operatividad integral de la herramienta.</p>
+<p>Por otro lado, desde la perspectiva de la ingeniería de software, se concluye que el ciclo de desarrollo de estas herramientas requiere un proceso iterativo de liberación de versiones para consolidar un producto estable que atienda a la diversidad de ecosistemas de los usuarios finales. En este contexto, la participación activa de la comunidad (ecosistema Open Source) resulta indispensable para la identificación, reporte y depuración de excepciones operativas. Finalmente, la creación del complemento demostró la necesidad constante de establecer soluciones de compromiso (trade-offs) arquitectónicas; en diversas fases del desarrollo fue imperativo sacrificar ciertas comodidades menores en el flujo de trabajo del usuario a cambio de maximizar la escalabilidad, la compatibilidad multiplataforma y la mantenibilidad del código fuente, garantizando así la viabilidad del soporte técnico a largo plazo.</p>
 </section>
 <section id="bibliografía" class="level1">
 <h1>Bibliografía</h1>
 <ul>
-<li><strong>ISO 789-6:1982.</strong> <em>Agricultural tractors — Test procedures — Part 6: Determination of centre of gravity</em>. International Organization for Standardization (ISO). Geneva, Switzerland.</li>
-<li><strong>Hibbeler, R. C. (2010).</strong> <em>Ingeniería Mecánica: Estática</em>. 12ª Edición. Pearson Educación. México.</li>
-<li><strong>Carabin Et. al.</strong> INTEGRATED DETERMINATION OF TRACTOR CENTRE OF GRAVITY AND LATERAL ROLLOVER ANGLE.Free University of Bozen-Bolzano. Bolzano, Italy.</li>
+<li><p><strong>ISO 789-6:1982.</strong> <em>Agricultural tractors — Test procedures — Part 6: Determination of centre of gravity</em>. International Organization for Standardization (ISO). Geneva, Switzerland.</p></li>
+<li><p><strong>Renius, K. T. (2020).</strong> Fundamentals of Tractor Design. Springer Nature Switzerland AG. https://doi.org/10.1007/978-3-030-32804-7</p></li>
+<li><p><strong>Hibbeler, R. C. (2010).</strong> <em>Ingeniería Mecánica: Estática</em>. 12ª Edición. Pearson Educación. México.</p></li>
+<li><p><strong>Carabin Et. al.</strong> INTEGRATED DETERMINATION OF TRACTOR CENTRE OF GRAVITY AND LATERAL ROLLOVER ANGLE.Free University of Bozen-Bolzano. Bolzano, Italy.</p></li>
+<li><p><strong>Instituto Nacional de Seguridad y Salud Ocupacional [NIOSH].</strong> (2001). Prevención de muertes y lesiones durante el vuelco de tractores (Publicación de NIOSH N.º 2001-146).</p></li>
+<li><p><strong>Centros para el Control y la Prevención de Enfermedades (CDC).</strong> Recuperado de https://archive.cdc.gov/#/details?url=https://www.cdc.gov/spanish/niosh/docs/2001-146_sp/default.html</p></li>
 </ul>
 </section>
 
